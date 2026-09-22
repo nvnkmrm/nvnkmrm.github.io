@@ -20,9 +20,9 @@ In this blog, we will explore what these components are and how they work togeth
 
 # What is Internet ?
 
-There is famous definition for **what is internet?.**
+There is famous definition for **what is internet?**
 
-> Internet is network of network.
+> Internet is a network of network.
 
 Let's build our understanding on what is network ?
 
@@ -32,6 +32,7 @@ An example of a wired network connection is a computer connected to a network sw
 
 Examples of wireless network connections include a computer or mobile phone connected to a network using Wi-Fi. Other wireless technologies, such as Bluetooth, can be used for short-range communication between devices, such as a mobile phone and wireless headphones.
 
+Networks exist all around the world—in homes, organizations, schools, data centers, and many other places. The Internet solves the problem of connecting these individual networks so that they can communicate and exchange data with one another, regardless of their location.
 
-
+In this way, the Internet forms a global network of interconnected networks. This is what we mean when we say that the Internet is a "network of networks."
 
