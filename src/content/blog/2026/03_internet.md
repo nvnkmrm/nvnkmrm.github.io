@@ -3,7 +3,7 @@ title: "Internet"
 
 description: "Physical infrastructure for communication or data transfer"
 
-date: "2026-08-29"
+date: "2026-09-22"
 
 tags: ["Data Structure", "Internet", "Network"]
 
@@ -27,5 +27,11 @@ There is famous definition for **what is internet?.**
 Let's build our understanding on what is network ?
 
 A network is a group of interconnected devices that communicate with each other and share data and resources over wired or wireless connections.
+
+An example of a wired network connection is a computer connected to a network switch using an Ethernet cable, as is commonly done in offices. Ethernet cables are used to connect computers and other devices to the network.
+
+Examples of wireless network connections include a computer or mobile phone connected to a network using Wi-Fi. Other wireless technologies, such as Bluetooth, can be used for short-range communication between devices, such as a mobile phone and wireless headphones.
+
+
 
 
