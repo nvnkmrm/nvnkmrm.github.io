@@ -65,7 +65,7 @@ export default function Header() {
                   fontWeight: 700,
                 }}
               >
-                Naveen’s Tech Blog
+                Naveen’s TechNote
               </Typography>
               <Typography
                 variant="h6"
@@ -76,7 +76,7 @@ export default function Header() {
                   fontWeight: 700,
                 }}
               >
-                Naveen
+                TechNote
               </Typography>
             </Box>
 

@@ -32,7 +32,7 @@ export default function Footer() {
           spacing={1.5}
         >
           <Typography variant="body2" color="text.secondary">
-            © {currentYear} Naveen’s Tech Blog. All rights reserved.
+            © {currentYear} Naveen’s TechNote. All rights reserved.
           </Typography>
           <Stack direction="row" spacing={2}>
             <Link
