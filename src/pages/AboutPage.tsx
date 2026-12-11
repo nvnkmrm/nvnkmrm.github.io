@@ -48,9 +48,9 @@ export default function AboutPage() {
           }}
         >
           <Stack
-            direction={{ xs: "column", sm: "row" }}
+            direction={{ xs: "column", md: "row" }}
             spacing={{ xs: 2, sm: 3 }}
-            alignItems={{ xs: "flex-start", sm: "center" }}
+            alignItems={{ xs: "flex-start", md: "center" }}
           >
             <ProfilePhoto src={profilePhoto} alt="Naveen Kumar" size={192} />
             <Box>

@@ -43,7 +43,19 @@ export default function Header() {
       >
         <Container maxWidth="lg">
           <Toolbar disableGutters sx={{ py: 0.5 }}>
-            <LeafIcon style={{ width: 32, height: 32, marginRight: 8 }} />
+            <Box
+              component="span"
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                width: { xs: 24, sm: 32 },
+                height: { xs: 24, sm: 32 },
+                mr: { xs: 0.5, sm: 1 },
+                flexShrink: 0,
+              }}
+            >
+              <LeafIcon style={{ width: "100%", height: "100%" }} />
+            </Box>
             <Box
               component={RouterLink}
               to="/"
@@ -61,22 +73,13 @@ export default function Header() {
                 variant="h6"
                 component="span"
                 sx={{
-                  display: { xs: "none", sm: "inline" },
+                  fontSize: { xs: "0.8125rem", sm: "1.25rem" },
                   fontWeight: 700,
+                  letterSpacing: { xs: "-0.03em", sm: "normal" },
+                  whiteSpace: "nowrap",
                 }}
               >
                 Naveen’s TechNote
-              </Typography>
-              <Typography
-                variant="h6"
-                component="span"
-                sx={{
-                  display: { xs: "inline", sm: "none" },
-                  fontSize: "1rem",
-                  fontWeight: 700,
-                }}
-              >
-                TechNote
               </Typography>
             </Box>
 
@@ -99,7 +102,7 @@ export default function Header() {
                   fontWeight:
                     isActive("/") && location.pathname === "/" ? 600 : 400,
                   minWidth: 0,
-                  px: { xs: 0.75, sm: 1.5 },
+                  px: { xs: 0.5, sm: 1.5 },
                   fontSize: { xs: "0.75rem", sm: "0.875rem" },
                 }}
               >
@@ -112,7 +115,7 @@ export default function Header() {
                 sx={{
                   fontWeight: isActive("/blog") ? 600 : 400,
                   minWidth: 0,
-                  px: { xs: 0.75, sm: 1.5 },
+                  px: { xs: 0.5, sm: 1.5 },
                   fontSize: { xs: "0.75rem", sm: "0.875rem" },
                 }}
               >
@@ -125,7 +128,7 @@ export default function Header() {
                 sx={{
                   fontWeight: isActive("/about") ? 600 : 400,
                   minWidth: 0,
-                  px: { xs: 0.75, sm: 1.5 },
+                  px: { xs: 0.5, sm: 1.5 },
                   fontSize: { xs: "0.75rem", sm: "0.875rem" },
                 }}
               >
