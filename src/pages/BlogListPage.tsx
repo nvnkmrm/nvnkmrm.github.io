@@ -17,9 +17,6 @@ export default function BlogListPage() {
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 3, md: 4 } }}>
       <Box sx={{ mb: 3 }}>
-        <Typography variant="overline" color="text.secondary">
-          THE BLOG
-        </Typography>
         <Stack
           direction="row"
           spacing={1.5}
@@ -36,9 +33,6 @@ export default function BlogListPage() {
             variant="outlined"
           />
         </Stack>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-          My understanding of software, the web, and what I&apos;m learning.
-        </Typography>
       </Box>
 
       {posts.length === 0 ? (

@@ -33,8 +33,8 @@ export default function HomePage() {
           <Box
             sx={{
               display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "1fr 280px" },
-              gap: { xs: 3, md: 6 },
+              gridTemplateColumns: { xs: "1fr", md: "1fr 300px" },
+              gap: { xs: 3, md: 4 },
               alignItems: "center",
             }}
           >
@@ -98,7 +98,12 @@ export default function HomePage() {
 
             <Box
               sx={{
-                p: 2.5,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                minWidth: 0,
+                minHeight: { md: 220 },
+                p: { xs: 2, sm: 2.5 },
                 border: "1px solid rgba(255,255,255,0.24)",
                 borderRadius: 2,
                 bgcolor: "rgba(255,255,255,0.1)",
@@ -110,29 +115,54 @@ export default function HomePage() {
               >
                 BLOG SNAPSHOT
               </Typography>
-              <Typography
-                variant="h3"
-                component="p"
-                sx={{ color: "white", mb: 0.25 }}
+              <Stack
+                direction="row"
+                alignItems="baseline"
+                spacing={1}
+                sx={{ my: 1.5 }}
               >
-                {allPosts.length} {allPosts.length === 1 ? "post" : "posts"}
-              </Typography>
-              <Typography variant="body2" sx={{ mb: 1.5, opacity: 0.8 }}>
-                Personal explanations of what I&apos;m exploring.
-              </Typography>
-              <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
-                {featuredTags.map((tag) => (
-                  <Chip
-                    key={tag}
-                    label={tag}
-                    size="small"
-                    sx={{
-                      color: "white",
-                      bgcolor: "rgba(255,255,255,0.14)",
-                    }}
-                  />
-                ))}
+                <Typography
+                  component="p"
+                  sx={{
+                    color: "white",
+                    fontSize: { xs: "2.5rem", md: "2.75rem" },
+                    fontWeight: 700,
+                    lineHeight: 1,
+                  }}
+                >
+                  {allPosts.length}
+                </Typography>
+                <Typography variant="h5" sx={{ color: "white", fontWeight: 500 }}>
+                  {allPosts.length === 1 ? "post" : "posts"}
+                </Typography>
               </Stack>
+              <Box>
+                <Typography
+                  variant="caption"
+                  sx={{
+                    display: "block",
+                    mb: 0.75,
+                    letterSpacing: "0.1em",
+                    opacity: 0.75,
+                  }}
+                >
+                  TOPICS
+                </Typography>
+                <Stack direction="row" flexWrap="wrap" gap={0.75}>
+                  {featuredTags.map((tag) => (
+                    <Chip
+                      key={tag}
+                      label={tag}
+                      size="small"
+                      sx={{
+                        color: "white",
+                        bgcolor: "rgba(255,255,255,0.14)",
+                        border: "1px solid rgba(255,255,255,0.16)",
+                      }}
+                    />
+                  ))}
+                </Stack>
+              </Box>
             </Box>
           </Box>
         </Container>
