@@ -72,6 +72,16 @@ export function getTheme(mode: ColorMode) {
       borderRadius: 8,
     },
     components: {
+      MuiCssBaseline: {
+        styleOverrides: {
+          html: {
+            overscrollBehaviorY: "none",
+          },
+          body: {
+            overscrollBehaviorY: "none",
+          },
+        },
+      },
       MuiButton: {
         styleOverrides: {
           root: {
