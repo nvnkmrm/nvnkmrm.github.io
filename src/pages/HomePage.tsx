@@ -56,14 +56,14 @@ export default function HomePage() {
                 component="h1"
                 sx={{ fontSize: { xs: "2.25rem", md: "3rem" }, mb: 1.25 }}
               >
-                What I&apos;m learning about software.
+                Learning through building software.
               </Typography>
               <Typography
                 variant="body1"
                 sx={{ mb: 2.5, opacity: 0.9, maxWidth: 560 }}
               >
-                My understanding of the tools, ideas, and systems I encounter
-                while building for the web.
+                A closer look at the tools, ideas, and systems behind building
+                software.
               </Typography>
               <Stack direction="row" spacing={1.25}>
                 <Button

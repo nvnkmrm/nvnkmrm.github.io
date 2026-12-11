@@ -42,15 +42,7 @@ export function getTheme(mode: ColorMode) {
           },
     },
     typography: {
-      fontFamily: [
-        "-apple-system",
-        "BlinkMacSystemFont",
-        '"Segoe UI"',
-        "Roboto",
-        '"Helvetica Neue"',
-        "Arial",
-        "sans-serif",
-      ].join(","),
+      fontFamily: "var(--site-font-family)",
       h1: {
         fontSize: "2.5rem",
         fontWeight: 700,

@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Buffer } from "buffer";
 import { ColorModeProvider } from "./theme/ColorModeProvider";
+import "./theme/typography.css";
 import "./styles/prism.css";
 import App from "./App.tsx";
 

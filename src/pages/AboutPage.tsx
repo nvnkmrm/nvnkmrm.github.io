@@ -167,7 +167,7 @@ export default function AboutPage() {
               color="primary.main"
               sx={{ fontWeight: 700, letterSpacing: "0.13em" }}
             >
-              01 / WHAT I DO
+              WHAT I DO
             </Typography>
             <Typography component="p" sx={{ mt: 1, color: "text.primary", lineHeight: 1.8 }}>
               I’ve spent over eight years building applications for web, mobile,
@@ -186,7 +186,7 @@ export default function AboutPage() {
               color="primary.main"
               sx={{ fontWeight: 700, letterSpacing: "0.13em" }}
             >
-              02 / HOW I WORK
+              HOW I WORK
             </Typography>
             <Typography component="p" sx={{ mt: 1, color: "text.primary", lineHeight: 1.8 }}>
               I care about writing code that stays clear and maintainable as a
@@ -213,7 +213,7 @@ export default function AboutPage() {
             color="primary.main"
             sx={{ fontWeight: 700, letterSpacing: "0.13em" }}
           >
-            03 / WHAT I WORK WITH
+            WHAT I WORK WITH
           </Typography>
           <Typography variant="h2" component="h2" sx={{ mt: 1, mb: 2 }}>
             Tools &amp; technologies
@@ -254,7 +254,7 @@ export default function AboutPage() {
             color="primary.main"
             sx={{ fontWeight: 700, letterSpacing: "0.13em" }}
           >
-            04 / SHARING WHAT I LEARN
+            SHARING WHAT I LEARN
           </Typography>
           <Typography variant="h2" component="h2">
             Sharing what I learn
