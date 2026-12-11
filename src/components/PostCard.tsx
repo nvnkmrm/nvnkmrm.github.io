@@ -20,12 +20,11 @@ interface Props {
 export default function PostCard({ post }: Props) {
   return (
     <Card sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
-      <CardContent sx={{ flexGrow: 1 }}>
+      <CardContent sx={{ flexGrow: 1, p: 2, "&:last-child": { pb: 2 } }}>
         <Typography
-          variant="h5"
+          variant="h4"
           component="h2"
-          gutterBottom
-          sx={{ fontWeight: 600 }}
+          sx={{ mb: 1, fontWeight: 600 }}
         >
           <Link
             component={RouterLink}
@@ -46,7 +45,7 @@ export default function PostCard({ post }: Props) {
           direction="row"
           spacing={1}
           alignItems="center"
-          sx={{ mb: 2, color: "text.secondary" }}
+          sx={{ mb: 1, color: "text.secondary" }}
         >
           <Typography variant="body2" component="time" dateTime={post.date}>
             {formatDate(post.date)}
@@ -58,7 +57,11 @@ export default function PostCard({ post }: Props) {
           </Box>
         </Stack>
 
-        <Typography variant="body1" color="text.secondary" paragraph>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ mb: 1.5 }}
+        >
           {post.description}
         </Typography>
 
@@ -67,7 +70,7 @@ export default function PostCard({ post }: Props) {
           spacing={1}
           flexWrap="wrap"
           useFlexGap
-          sx={{ mb: 2 }}
+          sx={{ mb: 1.5 }}
         >
           {post.tags.map((tag) => (
             <Chip key={tag} label={tag} size="small" />
@@ -77,10 +80,10 @@ export default function PostCard({ post }: Props) {
         <Link
           component={RouterLink}
           to={`/blog/${post.slug}`}
-          underline="none"
           sx={{
             color: "primary.main",
             fontWeight: 600,
+            fontSize: "0.875rem",
             "&:hover": {
               textDecoration: "underline",
             },

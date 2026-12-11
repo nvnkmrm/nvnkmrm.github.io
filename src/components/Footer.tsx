@@ -16,7 +16,7 @@ export default function Footer() {
     <Box
       component="footer"
       sx={{
-        py: 4,
+        py: 2,
         px: 2,
         mt: "auto",
         backgroundColor: "background.paper",
@@ -29,12 +29,12 @@ export default function Footer() {
           direction={{ xs: "column", sm: "row" }}
           justifyContent="space-between"
           alignItems="center"
-          spacing={2}
+          spacing={1.5}
         >
           <Typography variant="body2" color="text.secondary">
-            © {currentYear} Naveen’s TechNote. All rights reserved.
+            © {currentYear} Naveen’s Tech Blog. All rights reserved.
           </Typography>
-          <Stack direction="row" spacing={3}>
+          <Stack direction="row" spacing={2}>
             <Link
               href="https://github.com/nvnkmrm"
               target="_blank"

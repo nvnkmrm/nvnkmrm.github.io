@@ -6,6 +6,7 @@ import ListItem from "@mui/material/ListItem";
 import ListItemText from "@mui/material/ListItemText";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
+import Box from "@mui/material/Box";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import TwitterIcon from "@mui/icons-material/Twitter";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
@@ -15,137 +16,145 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
  */
 export default function AboutPage() {
   return (
-    <Container maxWidth="md" sx={{ py: 6 }}>
-      <Typography variant="h3" component="h1" gutterBottom sx={{ mb: 4 }}>
-        About This Blog
+    <Container maxWidth="md" sx={{ py: { xs: 3, md: 4 } }}>
+      <Typography variant="overline" color="text.secondary">
+        THE PERSON BEHIND THE POSTS
+      </Typography>
+      <Typography variant="h2" component="h1" sx={{ mb: 2 }}>
+        About
       </Typography>
 
-      <Stack spacing={4}>
-        <Paper elevation={0} sx={{ p: 4, bgcolor: "background.default" }}>
-          <Typography variant="h4" gutterBottom>
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)" },
+          gap: 2,
+        }}
+      >
+        <Paper
+          elevation={0}
+          sx={{
+            gridColumn: { md: "1 / -1" },
+            p: 2.5,
+            bgcolor: "background.paper",
+          }}
+        >
+          <Typography variant="h4" sx={{ mb: 0.75 }}>
             Hello! 👋
           </Typography>
-          <Typography variant="body1" paragraph>
-            Welcome to my developer blog. I'm passionate about building modern
-            web applications and sharing what I learn along the way.
+          <Typography variant="body2" color="text.secondary">
+            Welcome to my developer blog. I&apos;m passionate about building
+            modern web applications and sharing what I learn along the way.
           </Typography>
         </Paper>
 
-        <Paper elevation={0} sx={{ p: 4, bgcolor: "background.default" }}>
-          <Typography variant="h4" gutterBottom>
-            What I Write About
-          </Typography>
-          <List>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText primary="React and modern JavaScript frameworks" />
-            </ListItem>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText primary="TypeScript best practices" />
-            </ListItem>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText primary="Build tools and development workflows" />
-            </ListItem>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText primary="Clean code and software architecture" />
-            </ListItem>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText primary="Performance optimization" />
-            </ListItem>
+        <Paper elevation={0} sx={{ p: 2.5, bgcolor: "background.paper" }}>
+          <Typography variant="h4">What I write about</Typography>
+          <List dense disablePadding>
+            {[
+              "React and modern JavaScript frameworks",
+              "TypeScript best practices",
+              "Build tools and development workflows",
+              "Clean code and software architecture",
+              "Performance optimization",
+            ].map((topic) => (
+              <ListItem key={topic} disablePadding sx={{ py: 0.15 }}>
+                <ListItemText
+                  primary={<Typography variant="body2">{topic}</Typography>}
+                />
+              </ListItem>
+            ))}
           </List>
         </Paper>
 
-        <Paper elevation={0} sx={{ p: 4, bgcolor: "background.default" }}>
-          <Typography variant="h4" gutterBottom>
-            Tech Stack
-          </Typography>
-          <Typography variant="body1" paragraph>
-            This blog is built with:
-          </Typography>
-          <List>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText primary="React 19" secondary="UI framework" />
-            </ListItem>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText primary="TypeScript" secondary="Type safety" />
-            </ListItem>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText
-                primary="Material-UI"
-                secondary="Component library"
-              />
-            </ListItem>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText primary="Vite" secondary="Build tool" />
-            </ListItem>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText primary="React Router" secondary="Routing" />
-            </ListItem>
-            <ListItem disablePadding sx={{ py: 0.5 }}>
-              <ListItemText
-                primary="React Markdown"
-                secondary="Content rendering"
-              />
-            </ListItem>
+        <Paper elevation={0} sx={{ p: 2.5, bgcolor: "background.paper" }}>
+          <Typography variant="h4">Built with</Typography>
+          <List dense disablePadding>
+            {[
+              ["React 19", "UI framework"],
+              ["TypeScript", "Type safety"],
+              ["Material UI", "Component library"],
+              ["Vite", "Build tool"],
+              ["React Router", "Routing"],
+              ["React Markdown", "Content rendering"],
+            ].map(([technology, purpose]) => (
+              <ListItem key={technology} disablePadding sx={{ py: 0.15 }}>
+                <ListItemText
+                  primary={
+                    <Typography variant="body2">
+                      <Box component="span" sx={{ fontWeight: 600 }}>
+                        {technology}
+                      </Box>
+                      <Box component="span" sx={{ color: "text.secondary" }}>
+                        {" "}
+                        · {purpose}
+                      </Box>
+                    </Typography>
+                  }
+                />
+              </ListItem>
+            ))}
           </List>
         </Paper>
 
-        <Paper elevation={0} sx={{ p: 4, bgcolor: "background.default" }}>
-          <Typography variant="h4" gutterBottom>
-            Connect
-          </Typography>
-          <Typography variant="body1" paragraph>
-            Feel free to reach out if you have questions, suggestions, or just
-            want to chat about web development!
-          </Typography>
-          <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
-            <Link
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 1,
-                color: "text.primary",
-                "&:hover": { color: "primary.main" },
-              }}
-            >
-              <GitHubIcon />
-              <Typography>GitHub</Typography>
-            </Link>
-            <Link
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 1,
-                color: "text.primary",
-                "&:hover": { color: "primary.main" },
-              }}
-            >
-              <TwitterIcon />
-              <Typography>Twitter</Typography>
-            </Link>
-            <Link
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 1,
-                color: "text.primary",
-                "&:hover": { color: "primary.main" },
-              }}
-            >
-              <LinkedInIcon />
-              <Typography>LinkedIn</Typography>
-            </Link>
+        <Paper
+          elevation={0}
+          sx={{
+            gridColumn: { md: "1 / -1" },
+            p: 2.5,
+            bgcolor: "background.paper",
+          }}
+        >
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            justifyContent="space-between"
+            alignItems={{ xs: "flex-start", sm: "center" }}
+            spacing={1.5}
+          >
+            <Box>
+              <Typography variant="h4" sx={{ mb: 0.5 }}>
+                Let&apos;s connect
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Questions, suggestions, or just want to chat about web
+                development?
+              </Typography>
+            </Box>
+            <Stack direction="row" spacing={2}>
+              <Link
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                color="text.secondary"
+                sx={{ display: "flex", "&:hover": { color: "primary.main" } }}
+              >
+                <GitHubIcon />
+              </Link>
+              <Link
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Twitter"
+                color="text.secondary"
+                sx={{ display: "flex", "&:hover": { color: "primary.main" } }}
+              >
+                <TwitterIcon />
+              </Link>
+              <Link
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                color="text.secondary"
+                sx={{ display: "flex", "&:hover": { color: "primary.main" } }}
+              >
+                <LinkedInIcon />
+              </Link>
+            </Stack>
           </Stack>
         </Paper>
-      </Stack>
+      </Box>
     </Container>
   );
 }

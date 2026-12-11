@@ -36,28 +36,28 @@ export const theme = createTheme({
       "sans-serif",
     ].join(","),
     h1: {
-      fontSize: "3rem",
+      fontSize: "2.5rem",
       fontWeight: 700,
-      lineHeight: 1.2,
+      lineHeight: 1.15,
     },
     h2: {
-      fontSize: "2.25rem",
+      fontSize: "1.9rem",
       fontWeight: 700,
-      lineHeight: 1.3,
+      lineHeight: 1.25,
     },
     h3: {
-      fontSize: "1.875rem",
+      fontSize: "1.55rem",
       fontWeight: 600,
-      lineHeight: 1.4,
+      lineHeight: 1.3,
     },
     h4: {
-      fontSize: "1.5rem",
+      fontSize: "1.3rem",
       fontWeight: 600,
-      lineHeight: 1.4,
+      lineHeight: 1.35,
     },
     body1: {
       fontSize: "1rem",
-      lineHeight: 1.7,
+      lineHeight: 1.6,
     },
   },
   shape: {
@@ -69,7 +69,7 @@ export const theme = createTheme({
         root: {
           textTransform: "none",
           fontWeight: 600,
-          padding: "10px 24px",
+          padding: "7px 16px",
         },
       },
     },

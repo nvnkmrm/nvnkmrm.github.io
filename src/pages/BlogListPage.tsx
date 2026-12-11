@@ -4,6 +4,7 @@ import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
+import Chip from "@mui/material/Chip";
 import { getAllPosts } from "../lib/posts";
 import PostCard from "../components/PostCard";
 
@@ -14,13 +15,29 @@ export default function BlogListPage() {
   const posts = getAllPosts();
 
   return (
-    <Container maxWidth="lg" sx={{ py: 6 }}>
-      <Box sx={{ mb: 6, textAlign: "center" }}>
-        <Typography variant="h3" component="h1" gutterBottom>
-          All Blog Posts
+    <Container maxWidth="lg" sx={{ py: { xs: 3, md: 4 } }}>
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="overline" color="text.secondary">
+          THE BLOG
         </Typography>
-        <Typography variant="h6" color="text.secondary">
-          Exploring web development, one post at a time
+        <Stack
+          direction="row"
+          spacing={1.5}
+          alignItems="center"
+          flexWrap="wrap"
+          useFlexGap
+        >
+          <Typography variant="h2" component="h1">
+            All posts
+          </Typography>
+          <Chip
+            label={`${posts.length} posts`}
+            size="small"
+            variant="outlined"
+          />
+        </Stack>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+          My understanding of software, the web, and what I&apos;m learning.
         </Typography>
       </Box>
 
@@ -28,7 +45,7 @@ export default function BlogListPage() {
         <Box
           sx={{
             textAlign: "center",
-            py: 8,
+            py: 6,
           }}
         >
           <Typography variant="h5" color="text.secondary" paragraph>
@@ -38,13 +55,12 @@ export default function BlogListPage() {
             component={RouterLink}
             to="/"
             variant="contained"
-            size="large"
           >
-            Go Home
+            Back home
           </Button>
         </Box>
       ) : (
-        <Stack spacing={4}>
+        <Stack spacing={2}>
           {posts.map((post) => (
             <PostCard key={post.slug} post={post} />
           ))}

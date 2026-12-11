@@ -34,25 +34,24 @@ export default function BlogPostPage() {
   }
 
   return (
-    <Container maxWidth="md" sx={{ py: 6 }}>
-      <Paper elevation={0} sx={{ p: { xs: 3, md: 5 } }}>
+    <Container maxWidth="md" sx={{ py: { xs: 3, md: 4 } }}>
+      <Paper elevation={0} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2 }}>
         <Box component="article">
-          <Box component="header" sx={{ mb: 4 }}>
+          <Box component="header" sx={{ mb: 3 }}>
             <Typography
               variant="h3"
               component="h1"
-              gutterBottom
-              sx={{ fontWeight: 700 }}
+              sx={{ mb: 1, fontWeight: 700 }}
             >
               {post.title}
             </Typography>
 
             <Stack
               direction="row"
-              spacing={2}
+              spacing={1.5}
               flexWrap="wrap"
               useFlexGap
-              sx={{ mb: 3, color: "text.secondary" }}
+              sx={{ mb: 2, color: "text.secondary" }}
             >
               <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                 <PersonIcon fontSize="small" />
@@ -72,10 +71,9 @@ export default function BlogPostPage() {
             </Stack>
 
             <Typography
-              variant="h6"
+              variant="body1"
               color="text.secondary"
-              paragraph
-              sx={{ fontWeight: 400 }}
+              sx={{ mb: 2, fontWeight: 400 }}
             >
               {post.description}
             </Typography>
@@ -83,26 +81,22 @@ export default function BlogPostPage() {
             <TagList tags={post.tags} />
           </Box>
 
-          <Divider sx={{ my: 4 }} />
+          <Divider sx={{ my: 3 }} />
 
           <Box
             sx={{
               "& h1, & h2, & h3, & h4, & h5, & h6": {
-                mt: 4,
-                mb: 2,
+                mt: 3,
+                mb: 1.25,
                 fontWeight: 600,
               },
               "& p": {
-                mb: 2,
-                lineHeight: 1.7,
+                mb: 1.5,
+                lineHeight: 1.65,
               },
               "& ul, & ol": {
-                mb: 2,
+                mb: 1.5,
                 pl: 3,
-              },
-              "& pre": {
-                mb: 2,
-                borderRadius: 1,
               },
               "& code": {
                 fontSize: "0.9em",
@@ -130,10 +124,16 @@ export default function BlogPostPage() {
             </ReactMarkdown>
           </Box>
 
-          <Divider sx={{ my: 4 }} />
+          <Divider sx={{ my: 3 }} />
 
           <Box component="footer">
-            <Stack direction="row" spacing={1} alignItems="center">
+            <Stack
+              direction="row"
+              spacing={1}
+              alignItems="flex-start"
+              flexWrap="wrap"
+              useFlexGap
+            >
               <Typography
                 variant="body2"
                 color="text.secondary"

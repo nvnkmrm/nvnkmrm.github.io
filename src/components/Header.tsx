@@ -34,7 +34,7 @@ export default function Header() {
         }}
       >
         <Container maxWidth="lg">
-          <Toolbar disableGutters sx={{ py: 1 }}>
+          <Toolbar disableGutters sx={{ py: 0.5 }}>
             <LeafIcon style={{ width: 32, height: 32, marginRight: 8 }} />
             <Typography
               variant="h6"
@@ -50,7 +50,7 @@ export default function Header() {
                 },
               }}
             >
-              Naveen’s TechNote
+              Naveen’s Tech Blog
             </Typography>
 
             <Box sx={{ display: "flex", gap: 1 }}>
@@ -92,7 +92,7 @@ export default function Header() {
       <Toolbar
         aria-hidden="true"
         disableGutters
-        sx={{ py: 1, borderBottom: "1px solid", borderColor: "divider" }}
+        sx={{ py: 0.5, borderBottom: "1px solid", borderColor: "divider" }}
       />
     </>
   );

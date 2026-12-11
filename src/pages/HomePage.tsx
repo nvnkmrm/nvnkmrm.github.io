@@ -9,112 +9,179 @@ import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 import Link from "@mui/material/Link";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import { getAllPosts } from "../lib/posts";
+import { getAllPosts, getAllTags } from "../lib/posts";
 import { formatDate } from "../utils/formatDate";
 
 /**
  * Home page - Landing page with featured content using MUI
  */
 export default function HomePage() {
-  const recentPosts = getAllPosts().slice(0, 3);
+  const allPosts = getAllPosts();
+  const recentPosts = allPosts.slice(0, 3);
+  const featuredTags = getAllTags().slice(0, 4);
 
   return (
     <Box>
       <Box
         sx={{
-          background: "linear-gradient(135deg, #3CAB6A 33%, #08B3E5 100%)",
+          background: "linear-gradient(120deg, #176b48 0%, #087d91 100%)",
           color: "white",
-          py: { xs: 8, md: 12 },
-          textAlign: "center",
+          py: { xs: 4, md: 5 },
         }}
       >
-        <Container maxWidth="md">
-          <Typography
-            variant="h1"
-            component="h1"
-            gutterBottom
-            sx={{ fontSize: { xs: "2.5rem", md: "3.5rem" } }}
-          >
-            Welcome to Naveen’s TechNote
-          </Typography>
-          <Typography
-            variant="h5"
+        <Container maxWidth="lg">
+          <Box
             sx={{
-              mb: 4,
-              opacity: 0.95,
-              fontWeight: 400,
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "1fr 280px" },
+              gap: { xs: 3, md: 6 },
+              alignItems: "center",
             }}
           >
-            A personal blog on learning from software development.
-          </Typography>
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-            justifyContent="center"
-          >
-            <Button
-              component={RouterLink}
-              to="/blog"
-              variant="contained"
-              size="large"
+            <Box>
+              <Typography
+                variant="overline"
+                sx={{
+                  display: "block",
+                  mb: 0.75,
+                  fontWeight: 700,
+                  letterSpacing: "0.14em",
+                  opacity: 0.8,
+                }}
+              >
+                A PERSONAL BLOG BY NAVEEN
+              </Typography>
+              <Typography
+                variant="h1"
+                component="h1"
+                sx={{ fontSize: { xs: "2.25rem", md: "3rem" }, mb: 1.25 }}
+              >
+                What I&apos;m learning about software.
+              </Typography>
+              <Typography
+                variant="body1"
+                sx={{ mb: 2.5, opacity: 0.9, maxWidth: 560 }}
+              >
+                My understanding of the tools, ideas, and systems I encounter
+                while building for the web.
+              </Typography>
+              <Stack direction="row" spacing={1.25}>
+                <Button
+                  component={RouterLink}
+                  to="/blog"
+                  variant="contained"
+                  sx={{
+                    bgcolor: "white",
+                    color: "primary.main",
+                    "&:hover": { bgcolor: "grey.100" },
+                  }}
+                >
+                  Read the blog
+                </Button>
+                <Button
+                  component={RouterLink}
+                  to="/about"
+                  variant="outlined"
+                  sx={{
+                    borderColor: "rgba(255,255,255,0.6)",
+                    color: "white",
+                    "&:hover": {
+                      borderColor: "white",
+                      bgcolor: "rgba(255,255,255,0.1)",
+                    },
+                  }}
+                >
+                  About
+                </Button>
+              </Stack>
+            </Box>
+
+            <Box
               sx={{
-                bgcolor: "white",
-                color: "primary.main",
-                "&:hover": {
-                  bgcolor: "grey.100",
-                },
+                p: 2.5,
+                border: "1px solid rgba(255,255,255,0.24)",
+                borderRadius: 2,
+                bgcolor: "rgba(255,255,255,0.1)",
               }}
             >
-              Read Blog
-            </Button>
-            <Button
-              component={RouterLink}
-              to="/about"
-              variant="outlined"
-              size="large"
-              sx={{
-                borderColor: "white",
-                color: "white",
-                "&:hover": {
-                  borderColor: "white",
-                  bgcolor: "rgba(255, 255, 255, 0.1)",
-                },
-              }}
-            >
-              About Me
-            </Button>
-          </Stack>
+              <Typography
+                variant="overline"
+                sx={{ display: "block", opacity: 0.8, letterSpacing: "0.12em" }}
+              >
+                BLOG SNAPSHOT
+              </Typography>
+              <Typography
+                variant="h3"
+                component="p"
+                sx={{ color: "white", mb: 0.25 }}
+              >
+                {allPosts.length} {allPosts.length === 1 ? "post" : "posts"}
+              </Typography>
+              <Typography variant="body2" sx={{ mb: 1.5, opacity: 0.8 }}>
+                Personal explanations of what I&apos;m exploring.
+              </Typography>
+              <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
+                {featuredTags.map((tag) => (
+                  <Chip
+                    key={tag}
+                    label={tag}
+                    size="small"
+                    sx={{
+                      color: "white",
+                      bgcolor: "rgba(255,255,255,0.14)",
+                    }}
+                  />
+                ))}
+              </Stack>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
-      {/* Recent Posts Section */}
-      <Container maxWidth="lg" sx={{ py: 8 }}>
-        <Typography
-          variant="h2"
-          component="h2"
-          gutterBottom
-          sx={{ mb: 4, textAlign: "center" }}
+      <Container maxWidth="lg" sx={{ py: { xs: 3, md: 4 } }}>
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          sx={{ mb: 2 }}
         >
-          Recent Posts
-        </Typography>
+          <Box>
+            <Typography variant="overline" color="text.secondary">
+              RECENTLY PUBLISHED
+            </Typography>
+            <Typography variant="h2" component="h2">
+              Latest posts
+            </Typography>
+          </Box>
+          <Button component={RouterLink} to="/blog" size="small">
+            All posts →
+          </Button>
+        </Stack>
 
         <Box
           sx={{
             display: "grid",
             gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
-            gap: 4,
+            gap: 2,
           }}
         >
           {recentPosts.map((post) => (
             <Card
-              sx={{ height: "100%", display: "flex", flexDirection: "column" }}
+              key={post.slug}
+              sx={{
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
+              }}
             >
-              <CardContent sx={{ flexGrow: 1 }}>
+              <CardContent
+                sx={{ flexGrow: 1, p: 2, "&:last-child": { pb: 2 } }}
+              >
                 <Stack
                   direction="row"
                   spacing={1}
                   alignItems="center"
-                  sx={{ mb: 2, color: "text.secondary" }}
+                  sx={{ mb: 1, color: "text.secondary" }}
                 >
                   <Typography
                     variant="body2"
@@ -132,10 +199,9 @@ export default function HomePage() {
                 </Stack>
 
                 <Typography
-                  variant="h5"
+                  variant="h4"
                   component="h3"
-                  gutterBottom
-                  sx={{ fontWeight: 600 }}
+                  sx={{ mb: 1, fontWeight: 600 }}
                 >
                   <Link
                     component={RouterLink}
@@ -152,7 +218,11 @@ export default function HomePage() {
                   </Link>
                 </Typography>
 
-                <Typography variant="body1" color="text.secondary" paragraph>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ mb: 1.5 }}
+                >
                   {post.description}
                 </Typography>
 
@@ -161,41 +231,24 @@ export default function HomePage() {
                   spacing={1}
                   flexWrap="wrap"
                   useFlexGap
-                  sx={{ mb: 2 }}
+                  sx={{ mb: 1.5 }}
                 >
                   {post.tags.slice(0, 3).map((tag) => (
                     <Chip key={tag} label={tag} size="small" />
                   ))}
                 </Stack>
 
-                <Link
+                <Button
                   component={RouterLink}
                   to={`/blog/${post.slug}`}
-                  underline="none"
-                  sx={{
-                    color: "primary.main",
-                    fontWeight: 600,
-                    "&:hover": {
-                      textDecoration: "underline",
-                    },
-                  }}
+                  size="small"
+                  sx={{ px: 0, minWidth: 0 }}
                 >
                   Read more →
-                </Link>
+                </Button>
               </CardContent>
             </Card>
           ))}
-        </Box>
-
-        <Box sx={{ textAlign: "center", mt: 6 }}>
-          <Button
-            component={RouterLink}
-            to="/blog"
-            variant="outlined"
-            size="large"
-          >
-            View All Posts
-          </Button>
         </Box>
       </Container>
     </Box>
