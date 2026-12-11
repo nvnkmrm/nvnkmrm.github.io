@@ -112,7 +112,10 @@ function BlogPostContent({ post }: { post: BlogPost }) {
     };
 
   return (
-    <Container maxWidth="lg" sx={{ py: { xs: 3, md: 4 } }}>
+    <Container
+      maxWidth="lg"
+      sx={{ py: { xs: 3, md: 4 }, px: { xs: 1, sm: 2 } }}
+    >
       <Box
         sx={{
           display: "grid",
@@ -135,7 +138,7 @@ function BlogPostContent({ post }: { post: BlogPost }) {
             sx={{
               width: "100%",
               maxWidth: 900,
-              p: { xs: 2, sm: 3 },
+              p: { xs: 1.5, sm: 3 },
               borderRadius: 2,
             }}
           >
