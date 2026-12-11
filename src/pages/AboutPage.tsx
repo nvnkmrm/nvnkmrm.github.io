@@ -10,6 +10,8 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import WorkOutlineIcon from "@mui/icons-material/WorkOutline";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { Link as RouterLink } from "react-router-dom";
+import ProfilePhoto from "../components/ProfilePhoto";
+import profilePhoto from "../assets/naveen-kumar-profile.jpg";
 
 const platforms = ["Web", "Mobile", "Desktop"];
 const technologies = [
@@ -32,9 +34,6 @@ export default function AboutPage() {
       <Box
         component="header"
         sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "1.4fr 0.6fr" },
-          gap: { xs: 0, md: 3 },
           overflow: "hidden",
           color: "#fff",
           borderRadius: 3,
@@ -48,98 +47,56 @@ export default function AboutPage() {
             minHeight: { md: 310 },
           }}
         >
-          <Typography
-            variant="overline"
-            sx={{
-              mb: 1.25,
-              fontWeight: 700,
-              letterSpacing: "0.16em",
-              opacity: 0.8,
-            }}
-          >
-            ABOUT / NAVEEN KUMAR
-          </Typography>
-          <Typography
-            variant="h1"
-            component="h1"
-            sx={{
-              mb: 2,
-              fontSize: { xs: "2.75rem", sm: "3.5rem", md: "4rem" },
-              letterSpacing: "-0.045em",
-            }}
-          >
-            Naveen Kumar
-          </Typography>
           <Stack
             direction={{ xs: "column", sm: "row" }}
-            spacing={{ xs: 1, sm: 2.5 }}
+            spacing={{ xs: 2, sm: 3 }}
             alignItems={{ xs: "flex-start", sm: "center" }}
-            sx={{ color: "rgba(255,255,255,0.9)" }}
           >
-            <Stack direction="row" spacing={0.75} alignItems="center">
-              <WorkOutlineIcon fontSize="small" />
-              <Typography variant="body1">
-                Application Developer, Thoughtworks
+            <ProfilePhoto src={profilePhoto} alt="Naveen Kumar" size={192} />
+            <Box>
+              <Typography
+                variant="overline"
+                sx={{
+                  mb: 1.25,
+                  fontWeight: 700,
+                  letterSpacing: "0.16em",
+                  opacity: 0.8,
+                }}
+              >
+                ABOUT / NAVEEN KUMAR
               </Typography>
-            </Stack>
-            <Stack direction="row" spacing={0.75} alignItems="center">
-              <LocationOnIcon fontSize="small" />
-              <Typography variant="body1">Chennai, India</Typography>
-            </Stack>
+              <Typography
+                variant="h1"
+                component="h1"
+                sx={{
+                  mb: 2,
+                  fontSize: { xs: "2.75rem", sm: "3.5rem", md: "4rem" },
+                  letterSpacing: "-0.045em",
+                }}
+              >
+                Naveen Kumar
+              </Typography>
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                spacing={{ xs: 1, sm: 2.5 }}
+                alignItems={{ xs: "flex-start", sm: "center" }}
+                sx={{ color: "rgba(255,255,255,0.9)" }}
+              >
+                <Stack direction="row" spacing={0.75} alignItems="center">
+                  <WorkOutlineIcon fontSize="small" />
+                  <Typography variant="body1">
+                    Application Developer, Thoughtworks
+                  </Typography>
+                </Stack>
+                <Stack direction="row" spacing={0.75} alignItems="center">
+                  <LocationOnIcon fontSize="small" />
+                  <Typography variant="body1">Chennai, India</Typography>
+                </Stack>
+              </Stack>
+            </Box>
           </Stack>
         </Stack>
 
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            m: { xs: 1.5, md: 2 },
-            p: { xs: 2.5, md: 3 },
-            minHeight: { md: 270 },
-            borderRadius: 2,
-            border: "1px solid rgba(255,255,255,0.22)",
-            bgcolor: "rgba(255,255,255,0.12)",
-            color: "#fff",
-          }}
-        >
-          <Typography
-            variant="overline"
-            sx={{ fontWeight: 700, letterSpacing: "0.14em", opacity: 0.8 }}
-          >
-            EXPERIENCE
-          </Typography>
-          <Box>
-            <Typography
-              component="p"
-              sx={{
-                fontSize: { xs: "4.5rem", md: "5.5rem" },
-                fontWeight: 700,
-                lineHeight: 0.95,
-                letterSpacing: "-0.07em",
-              }}
-            >
-              8+
-            </Typography>
-            <Typography variant="body2" sx={{ mt: 1, opacity: 0.85 }}>
-              years building software
-            </Typography>
-          </Box>
-          <Stack direction="row" flexWrap="wrap" gap={0.75} sx={{ mt: 3 }}>
-            {platforms.map((platform) => (
-              <Chip
-                key={platform}
-                label={platform}
-                size="small"
-                sx={{
-                  color: "inherit",
-                  bgcolor: "rgba(255,255,255,0.13)",
-                  border: "1px solid rgba(255,255,255,0.2)",
-                }}
-              />
-            ))}
-          </Stack>
-        </Box>
       </Box>
 
       <Box
@@ -197,38 +154,91 @@ export default function AboutPage() {
           </Box>
         </Stack>
 
-        <Paper
-          component="aside"
-          elevation={0}
-          sx={{
-            p: { xs: 2.5, sm: 3.5, md: 3 },
-            bgcolor: "background.paper",
-            border: "1px solid",
-            borderColor: "divider",
-            borderRadius: 2,
-          }}
-        >
-          <Typography
-            variant="overline"
-            color="primary.main"
-            sx={{ fontWeight: 700, letterSpacing: "0.13em" }}
+        <Stack spacing={{ xs: 2, md: 3 }}>
+          <Paper
+            component="aside"
+            elevation={0}
+            sx={{
+              p: { xs: 2.5, sm: 3.5, md: 3 },
+              bgcolor: "background.paper",
+              border: "1px solid",
+              borderColor: "divider",
+              borderRadius: 2,
+            }}
           >
-            WHAT I WORK WITH
-          </Typography>
-          <Typography variant="h2" component="h2" sx={{ mt: 1, mb: 2 }}>
-            Tools &amp; technologies
-          </Typography>
-          <Stack direction="row" flexWrap="wrap" gap={0.9}>
-            {technologies.map((technology) => (
-              <Chip
-                key={technology}
-                label={technology}
-                variant="outlined"
-                size="small"
-              />
-            ))}
-          </Stack>
-        </Paper>
+            <Typography
+              variant="overline"
+              color="primary.main"
+              sx={{ fontWeight: 700, letterSpacing: "0.13em" }}
+            >
+              WHAT I WORK WITH
+            </Typography>
+            <Typography variant="h2" component="h2" sx={{ mt: 1, mb: 2 }}>
+              Tools &amp; technologies
+            </Typography>
+            <Stack direction="row" flexWrap="wrap" gap={0.9}>
+              {technologies.map((technology) => (
+                <Chip
+                  key={technology}
+                  label={technology}
+                  variant="outlined"
+                  size="small"
+                />
+              ))}
+            </Stack>
+          </Paper>
+
+          <Paper
+            component="section"
+            elevation={0}
+            sx={{
+              p: { xs: 2.5, sm: 3.5, md: 3 },
+              bgcolor: "background.paper",
+              border: "1px solid",
+              borderColor: "divider",
+              borderRadius: 2,
+            }}
+          >
+            <Typography
+              variant="overline"
+              color="primary.main"
+              sx={{ fontWeight: 700, letterSpacing: "0.13em" }}
+            >
+              EXPERIENCE
+            </Typography>
+            <Stack
+              direction="row"
+              alignItems="baseline"
+              spacing={1.5}
+              sx={{ mt: 1 }}
+            >
+              <Typography
+                component="p"
+                sx={{
+                  fontSize: { xs: "3.5rem", md: "4rem" },
+                  fontWeight: 700,
+                  lineHeight: 0.95,
+                  letterSpacing: "-0.07em",
+                }}
+              >
+                8+
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                years building software
+              </Typography>
+            </Stack>
+            <Stack direction="row" flexWrap="wrap" gap={0.75} sx={{ mt: 2 }}>
+              {platforms.map((platform) => (
+                <Chip
+                  key={platform}
+                  label={platform}
+                  size="small"
+                  variant="outlined"
+                />
+              ))}
+            </Stack>
+          </Paper>
+        </Stack>
       </Box>
 
       <Box
