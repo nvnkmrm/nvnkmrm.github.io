@@ -20,72 +20,80 @@ export default function Header() {
   };
 
   return (
-    <AppBar
-      position="sticky"
-      color="default"
-      elevation={0}
-      sx={{
-        bgcolor: "rgba(255, 255, 255, 0.8)",
-        backdropFilter: "blur(10px)",
-        borderBottom: "1px solid",
-        borderColor: "divider",
-      }}
-    >
-      <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ py: 1 }}>
-          <LeafIcon style={{ width: 32, height: 32, marginRight: 8 }} />
-          <Typography
-            variant="h6"
-            component={RouterLink}
-            to="/"
-            sx={{
-              flexGrow: 1,
-              fontWeight: 700,
-              color: "text.primary",
-              textDecoration: "none",
-              "&:hover": {
-                color: "primary.main",
-              },
-            }}
-          >
-            Naveen’s TechNote
-          </Typography>
-
-          <Box sx={{ display: "flex", gap: 1 }}>
-            <Button
+    <>
+      <AppBar
+        position="fixed"
+        color="default"
+        elevation={0}
+        sx={{
+          bgcolor: "rgba(255, 255, 255, 0.8)",
+          backdropFilter: "blur(10px)",
+          WebkitBackdropFilter: "blur(10px)",
+          borderBottom: "1px solid",
+          borderColor: "divider",
+        }}
+      >
+        <Container maxWidth="lg">
+          <Toolbar disableGutters sx={{ py: 1 }}>
+            <LeafIcon style={{ width: 32, height: 32, marginRight: 8 }} />
+            <Typography
+              variant="h6"
               component={RouterLink}
               to="/"
-              color={
-                isActive("/") && location.pathname === "/"
-                  ? "primary"
-                  : "inherit"
-              }
               sx={{
-                fontWeight:
-                  isActive("/") && location.pathname === "/" ? 600 : 400,
+                flexGrow: 1,
+                fontWeight: 700,
+                color: "text.primary",
+                textDecoration: "none",
+                "&:hover": {
+                  color: "primary.main",
+                },
               }}
             >
-              Home
-            </Button>
-            <Button
-              component={RouterLink}
-              to="/blog"
-              color={isActive("/blog") ? "primary" : "inherit"}
-              sx={{ fontWeight: isActive("/blog") ? 600 : 400 }}
-            >
-              Blog
-            </Button>
-            <Button
-              component={RouterLink}
-              to="/about"
-              color={isActive("/about") ? "primary" : "inherit"}
-              sx={{ fontWeight: isActive("/about") ? 600 : 400 }}
-            >
-              About
-            </Button>
-          </Box>
-        </Toolbar>
-      </Container>
-    </AppBar>
+              Naveen’s TechNote
+            </Typography>
+
+            <Box sx={{ display: "flex", gap: 1 }}>
+              <Button
+                component={RouterLink}
+                to="/"
+                color={
+                  isActive("/") && location.pathname === "/"
+                    ? "primary"
+                    : "inherit"
+                }
+                sx={{
+                  fontWeight:
+                    isActive("/") && location.pathname === "/" ? 600 : 400,
+                }}
+              >
+                Home
+              </Button>
+              <Button
+                component={RouterLink}
+                to="/blog"
+                color={isActive("/blog") ? "primary" : "inherit"}
+                sx={{ fontWeight: isActive("/blog") ? 600 : 400 }}
+              >
+                Blog
+              </Button>
+              <Button
+                component={RouterLink}
+                to="/about"
+                color={isActive("/about") ? "primary" : "inherit"}
+                sx={{ fontWeight: isActive("/about") ? 600 : 400 }}
+              >
+                About
+              </Button>
+            </Box>
+          </Toolbar>
+        </Container>
+      </AppBar>
+      <Toolbar
+        aria-hidden="true"
+        disableGutters
+        sx={{ py: 1, borderBottom: "1px solid", borderColor: "divider" }}
+      />
+    </>
   );
 }
