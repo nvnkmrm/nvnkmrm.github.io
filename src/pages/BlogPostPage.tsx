@@ -48,7 +48,7 @@ function BlogPostContent({ post }: { post: BlogPost }) {
     [post.content],
   );
   const tocHeadings = useMemo(
-    () => headings.filter((heading) => heading.level <= 3),
+    () => headings.filter((heading) => heading.level <= 2),
     [headings],
   );
   const [activeHeading, setActiveHeading] = useState(
@@ -126,6 +126,7 @@ function BlogPostContent({ post }: { post: BlogPost }) {
           <PostTableOfContents
             headings={tocHeadings}
             activeHeading={activeHeading}
+            onHeadingSelect={setActiveHeading}
             variant="mobile"
           />
 
@@ -258,6 +259,7 @@ function BlogPostContent({ post }: { post: BlogPost }) {
         <PostTableOfContents
           headings={tocHeadings}
           activeHeading={activeHeading}
+          onHeadingSelect={setActiveHeading}
           variant="desktop"
         />
       </Box>

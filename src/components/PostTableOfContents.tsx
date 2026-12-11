@@ -11,9 +11,11 @@ import type { MarkdownHeading } from "../utils/markdownHeadings";
 function HeadingLinks({
   headings,
   activeHeading,
+  onHeadingSelect,
 }: {
   headings: MarkdownHeading[];
   activeHeading: string;
+  onHeadingSelect: (id: string) => void;
 }) {
   return (
     <Stack
@@ -32,19 +34,25 @@ function HeadingLinks({
           >
             <Link
               href={`#${heading.id}`}
+              onClick={() => onHeadingSelect(heading.id)}
               aria-current={isActive ? "location" : undefined}
               underline="none"
               sx={{
                 display: "block",
-                py: 0.25,
-                borderLeft: "2px solid",
+                py: 0.5,
+                borderLeft: "3px solid",
                 borderColor: isActive ? "primary.main" : "transparent",
-                pl: 1,
+                pl: 1.25,
+                borderRadius: 0.75,
+                bgcolor: isActive ? "action.selected" : "transparent",
                 color: isActive ? "primary.main" : "text.secondary",
                 fontSize: "0.875rem",
-                fontWeight: isActive ? 600 : 400,
+                fontWeight: isActive ? 700 : 400,
                 lineHeight: 1.4,
-                "&:hover": { color: "primary.main" },
+                "&:hover": {
+                  color: "primary.main",
+                  bgcolor: "action.hover",
+                },
               }}
             >
               {heading.title}
@@ -59,10 +67,12 @@ function HeadingLinks({
 export default function PostTableOfContents({
   headings,
   activeHeading,
+  onHeadingSelect,
   variant,
 }: {
   headings: MarkdownHeading[];
   activeHeading: string;
+  onHeadingSelect: (id: string) => void;
   variant: "mobile" | "desktop";
 }) {
   if (headings.length === 0) {
@@ -90,7 +100,11 @@ export default function PostTableOfContents({
           </Typography>
         </AccordionSummary>
         <AccordionDetails sx={{ pt: 0 }}>
-          <HeadingLinks headings={headings} activeHeading={activeHeading} />
+          <HeadingLinks
+            headings={headings}
+            activeHeading={activeHeading}
+            onHeadingSelect={onHeadingSelect}
+          />
         </AccordionDetails>
       </Accordion>
     );
@@ -119,7 +133,11 @@ export default function PostTableOfContents({
       >
         IN THIS ARTICLE
       </Typography>
-      <HeadingLinks headings={headings} activeHeading={activeHeading} />
+      <HeadingLinks
+        headings={headings}
+        activeHeading={activeHeading}
+        onHeadingSelect={onHeadingSelect}
+      />
     </Box>
   );
 }

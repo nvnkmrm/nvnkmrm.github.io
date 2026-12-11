@@ -608,4 +608,4 @@ However, hashing also introduces trade-offs:
 - Resizing can temporarily be expensive.
 - Hash tables generally consume more memory than simple arrays.
 
-## Understanding these trade-offs is important because hashing is not just a feature provided by a programming language—it is a fundamental data-structure technique used to build efficient lookup systems.
+Understanding these trade-offs is important because hashing is not just a feature provided by a programming language—it is a fundamental data-structure technique used to build efficient lookup systems.

@@ -6,8 +6,6 @@ tags: ["Network", "Computer Network", "Protocol"]
 author: "Naveen Kumar"
 ---
 
----
-
 # Hypertext Transfer Protocol (HTTP)
 
 HTTP (Hypertext Transfer Protocol) is an application-layer protocol used for communication between clients and servers over a network.
@@ -348,5 +346,3 @@ Understanding HTTP is fundamental to understanding how browsers, web application
 - [Network Protocol - Cloudflare](https://www.cloudflare.com/en-gb/learning/network-layer/what-is-a-protocol/)
 - [Network Protocol - CompTIA](https://www.comptia.org/en-us/blog/what-is-a-network-protocol/)
 - [World Wide Web - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/world-wide-web-www/)
-
----
