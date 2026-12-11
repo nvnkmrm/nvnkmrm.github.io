@@ -3,8 +3,8 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import Stack from "@mui/material/Stack";
 import Chip from "@mui/material/Chip";
+import Stack from "@mui/material/Stack";
 import { getAllPosts } from "../lib/posts";
 import PostCard from "../components/PostCard";
 
@@ -60,11 +60,17 @@ export default function BlogListPage() {
           </Button>
         </Box>
       ) : (
-        <Stack spacing={2}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
+            gap: 2,
+          }}
+        >
           {posts.map((post) => (
             <PostCard key={post.slug} post={post} />
           ))}
-        </Stack>
+        </Box>
       )}
     </Container>
   );
