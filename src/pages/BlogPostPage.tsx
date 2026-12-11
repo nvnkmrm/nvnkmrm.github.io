@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -13,8 +14,13 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import PersonIcon from "@mui/icons-material/Person";
 import { getPostBySlug } from "../lib/posts";
 import { formatDate } from "../utils/formatDate";
+import { extractMarkdownHeadings } from "../utils/markdownHeadings";
 import TagList from "../components/TagList.tsx";
 import CodeBlock from "../components/CodeBlock.tsx";
+import PostTableOfContents from "../components/PostTableOfContents";
+import type { BlogPost } from "../types/blog";
+
+type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 /**
  * Individual blog post page using MUI
@@ -33,119 +39,228 @@ export default function BlogPostPage() {
     return <Navigate to="/404" replace />;
   }
 
+  return <BlogPostContent key={post.slug} post={post} />;
+}
+
+function BlogPostContent({ post }: { post: BlogPost }) {
+  const headings = useMemo(
+    () => extractMarkdownHeadings(post.content),
+    [post.content],
+  );
+  const tocHeadings = useMemo(
+    () => headings.filter((heading) => heading.level <= 3),
+    [headings],
+  );
+  const [activeHeading, setActiveHeading] = useState(
+    tocHeadings[0]?.id ?? "",
+  );
+
+  useEffect(() => {
+    if (tocHeadings.length === 0 || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const activeEntry = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (first, second) =>
+              first.boundingClientRect.top - second.boundingClientRect.top,
+          )[0];
+
+        if (activeEntry) {
+          setActiveHeading(activeEntry.target.id);
+        }
+      },
+      { rootMargin: "-96px 0px -70% 0px" },
+    );
+
+    tocHeadings.forEach(({ id }) => {
+      const heading = document.getElementById(id);
+      if (heading) {
+        observer.observe(heading);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [tocHeadings]);
+
+  const headingsByLine = new Map(
+    headings.map((heading) => [heading.line, heading]),
+  );
+  const renderHeading = (component: HeadingTag) =>
+    ({
+      children,
+      node,
+    }: {
+      children?: ReactNode;
+      node?: { position?: { start?: { line?: number } } };
+    }) => {
+      const line = node?.position?.start?.line;
+      const heading = line === undefined ? undefined : headingsByLine.get(line);
+
+      return (
+        <Typography
+          component={component}
+          id={heading?.id}
+          sx={{ mt: 3, mb: 1.25, fontWeight: 600, scrollMarginTop: "96px" }}
+        >
+          {children}
+        </Typography>
+      );
+    };
+
   return (
-    <Container maxWidth="md" sx={{ py: { xs: 3, md: 4 } }}>
-      <Paper elevation={0} sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2 }}>
-        <Box component="article">
-          <Box component="header" sx={{ mb: 3 }}>
-            <Typography
-              variant="h3"
-              component="h1"
-              sx={{ mb: 1, fontWeight: 700 }}
-            >
-              {post.title}
-            </Typography>
+    <Container maxWidth="lg" sx={{ py: { xs: 3, md: 4 } }}>
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 900px) 220px" },
+          justifyContent: "center",
+          alignItems: "start",
+          gap: { xs: 2, lg: 3 },
+        }}
+      >
+        <Box sx={{ minWidth: 0 }}>
+          <PostTableOfContents
+            headings={tocHeadings}
+            activeHeading={activeHeading}
+            variant="mobile"
+          />
 
-            <Stack
-              direction="row"
-              spacing={1.5}
-              flexWrap="wrap"
-              useFlexGap
-              sx={{ mb: 2, color: "text.secondary" }}
-            >
-              <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-                <PersonIcon fontSize="small" />
-                <Typography variant="body2">By {post.author}</Typography>
-              </Box>
-              <Typography variant="body2">•</Typography>
-              <Typography variant="body2" component="time" dateTime={post.date}>
-                {formatDate(post.date)}
-              </Typography>
-              <Typography variant="body2">•</Typography>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-                <AccessTimeIcon fontSize="small" />
-                <Typography variant="body2">
-                  {post.readingTime} min read
-                </Typography>
-              </Box>
-            </Stack>
-
-            <Typography
-              variant="body1"
-              color="text.secondary"
-              sx={{ mb: 2, fontWeight: 400 }}
-            >
-              {post.description}
-            </Typography>
-
-            <TagList tags={post.tags} />
-          </Box>
-
-          <Divider sx={{ my: 3 }} />
-
-          <Box
+          <Paper
+            elevation={0}
             sx={{
-              "& h1, & h2, & h3, & h4, & h5, & h6": {
-                mt: 3,
-                mb: 1.25,
-                fontWeight: 600,
-              },
-              "& p": {
-                mb: 1.5,
-                lineHeight: 1.65,
-              },
-              "& ul, & ol": {
-                mb: 1.5,
-                pl: 3,
-              },
-              "& code": {
-                fontSize: "0.9em",
-              },
-              "& a": {
-                color: "primary.main",
-                textDecoration: "none",
-                "&:hover": {
-                  textDecoration: "underline",
-                },
-              },
+              width: "100%",
+              maxWidth: 900,
+              p: { xs: 2, sm: 3 },
+              borderRadius: 2,
             }}
           >
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              rehypePlugins={[rehypeHighlight, rehypeRaw]}
-              components={{
-                code: ({ children, ...props }) => (
-                  <code {...props}>{children}</code>
-                ),
-                pre: CodeBlock,
-              }}
-            >
-              {post.content}
-            </ReactMarkdown>
-          </Box>
+            <Box component="article">
+              <Box component="header" sx={{ mb: 3 }}>
+                <Typography
+                  variant="h3"
+                  component="h1"
+                  sx={{ mb: 1, fontWeight: 700 }}
+                >
+                  {post.title}
+                </Typography>
 
-          <Divider sx={{ my: 3 }} />
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  flexWrap="wrap"
+                  useFlexGap
+                  sx={{ mb: 2, color: "text.secondary" }}
+                >
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                    <PersonIcon fontSize="small" />
+                    <Typography variant="body2">By {post.author}</Typography>
+                  </Box>
+                  <Typography variant="body2">•</Typography>
+                  <Typography
+                    variant="body2"
+                    component="time"
+                    dateTime={post.date}
+                  >
+                    {formatDate(post.date)}
+                  </Typography>
+                  <Typography variant="body2">•</Typography>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                    <AccessTimeIcon fontSize="small" />
+                    <Typography variant="body2">
+                      {post.readingTime} min read
+                    </Typography>
+                  </Box>
+                </Stack>
 
-          <Box component="footer">
-            <Stack
-              direction="row"
-              spacing={1}
-              alignItems="flex-start"
-              flexWrap="wrap"
-              useFlexGap
-            >
-              <Typography
-                variant="body2"
-                color="text.secondary"
-                sx={{ fontWeight: 600 }}
+                <Typography
+                  variant="body1"
+                  color="text.secondary"
+                  sx={{ mb: 2, fontWeight: 400 }}
+                >
+                  {post.description}
+                </Typography>
+
+                <TagList tags={post.tags} />
+              </Box>
+
+              <Divider sx={{ my: 3 }} />
+
+              <Box
+                sx={{
+                  "& p": {
+                    mb: 1.5,
+                    lineHeight: 1.65,
+                  },
+                  "& ul, & ol": {
+                    mb: 1.5,
+                    pl: 3,
+                  },
+                  "& code": {
+                    fontSize: "0.9em",
+                  },
+                  "& a": {
+                    color: "primary.main",
+                    textDecoration: "none",
+                    "&:hover": {
+                      textDecoration: "underline",
+                    },
+                  },
+                }}
               >
-                Tags:
-              </Typography>
-              <TagList tags={post.tags} />
-            </Stack>
-          </Box>
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  rehypePlugins={[rehypeHighlight, rehypeRaw]}
+                  components={{
+                    h1: renderHeading("h1"),
+                    h2: renderHeading("h2"),
+                    h3: renderHeading("h3"),
+                    h4: renderHeading("h4"),
+                    h5: renderHeading("h5"),
+                    h6: renderHeading("h6"),
+                    code: ({ children, ...props }) => (
+                      <code {...props}>{children}</code>
+                    ),
+                    pre: CodeBlock,
+                  }}
+                >
+                  {post.content}
+                </ReactMarkdown>
+              </Box>
+
+              <Divider sx={{ my: 3 }} />
+
+              <Box component="footer">
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  alignItems="flex-start"
+                  flexWrap="wrap"
+                  useFlexGap
+                >
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ fontWeight: 600 }}
+                  >
+                    Tags:
+                  </Typography>
+                  <TagList tags={post.tags} />
+                </Stack>
+              </Box>
+            </Box>
+          </Paper>
         </Box>
-      </Paper>
+
+        <PostTableOfContents
+          headings={tocHeadings}
+          activeHeading={activeHeading}
+          variant="desktop"
+        />
+      </Box>
     </Container>
   );
 }
