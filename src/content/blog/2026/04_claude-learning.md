@@ -39,3 +39,9 @@ author: "Naveen Kumar"
 - **Claude Design** – Converts sketches, wireframes, and screenshots into functional prototypes. These prototypes can then be handed over to developers, who can use them as a foundation for further development.
 
 - **Claude for Microsoft 365** – Integrates Claude with Microsoft 365 applications such as Word, Excel, and Outlook. It helps users create, edit, and draft documents, work with spreadsheets, manage emails, and share context across different applications to improve productivity.
+
+## Claude.ai
+
+- **Projects:** Organize related conversations, files, and instructions in one place. Projects provide persistent context and custom instructions, helping Claude maintain continuity across related tasks.
+
+- **Artifacts:** Turn ideas into shareable, interactive outputs such as applications, tools, prototypes, visualizations, and content. Artifacts can be created, refined, and shared with others.
