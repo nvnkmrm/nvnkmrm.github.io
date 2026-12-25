@@ -36,7 +36,7 @@ Claude is a brilliant AI collaborator developed by Anthropic. What makes Claude 
 
 - **Learning New Skills:** Acts as a learning companion when exploring new subjects, technologies, or domains. It can explain concepts, provide examples, break down complex topics, and adapt explanations based on the learner's questions and level of understanding.
 
-- Taking Action: Claude works through tasks using the apps and tools we give it access to, either once or on a schedule we choose. We can hand off tasks to Claude and review the work it completes.
+- **Taking Action:** Claude works through tasks using the apps and tools we give it access to, either once or on a schedule we choose. We can hand off tasks to Claude and review the work it completes.
 
 # Ways to Access Claude
 
@@ -44,7 +44,7 @@ Claude is a brilliant AI collaborator developed by Anthropic. What makes Claude 
 
 - **Claude Code** – An agentic coding tool designed primarily for developers. It can generate code, edit existing files, perform file operations, and create Git commits. It is a powerful tool that helps developers automate coding tasks and streamline their day-to-day development workflows.
 
-- **Claude for Slack** – Integrates Claude into Slack, allowing users to ask questions and retrieve context from conversations, individual users, channels, and shared files. It helps gather relevant information from previous discussions, providing better context for ongoing conversations and decision-making.
+- **Claude Tag** – Integrates Claude into Slack, allowing users to ask questions and retrieve context from conversations, individual users, channels, and shared files. It helps gather relevant information from previous discussions, providing better context for ongoing conversations and decision-making.
 
 - **Claude Design** – Converts sketches, wireframes, and screenshots into functional prototypes. These prototypes can then be handed over to developers, who can use them as a foundation for further development.
 
@@ -55,3 +55,56 @@ Claude is a brilliant AI collaborator developed by Anthropic. What makes Claude 
 - **Projects:** Organize related conversations, files, and instructions in one place. Projects provide persistent context and custom instructions, helping Claude maintain continuity across related tasks.
 
 - **Artifacts:** Turn ideas into shareable, interactive outputs such as applications, tools, prototypes, visualizations, and content. Artifacts can be created, refined, and shared with others.
+
+# Making a Conversation with Claude
+
+## Choosing how to ask
+
+- **Ask and Get an Answer:** We can ask Claude a simple question and get an answer.
+*Example:* Ask Claude, "What is the difference between HTTP and HTTPS?"
+
+- **Hand Off a Task:** We can hand off a task to Claude and let it work towards completion.
+*Example:* Ask Claude to analyse an Excel file, identify trends, and prepare a summary report.
+
+- **Think Together:** We can think through a task with Claude to gain a better understanding and clarity before taking action.
+*Example:* Discuss with Claude how to design a software application, explore different architectural approaches, and decide which one best fits our requirements.
+
+## Set a Goal
+
+We communicate with Claude through prompts. A single prompt can lead Claude in many different directions depending on how it interprets our request. To get the desired outcome, we need to set a clear goal by defining two things:
+
+- **What you want:** Clearly describe the result you expect and what it should achieve.
+- **What good looks like:** Define the standards, structure, and constraints the output should follow.
+
+**Example questions:**
+
+- **What you want:** "Write a blog post explaining what the Internet is and how it works."
+- **What good looks like:** "Write for beginners using simple English, explain concepts step by step with practical examples, and organize the content with clear headings and bullet points."
+
+## Bringing Context
+
+In the goal, we define only what we want and how we want it. In the context, we provide additional information that helps Claude understand our goal better. This may include facts, priorities, background information, and relevant files.
+
+- **What files have context:** We can attach files manually or use connectors to give Claude access to apps such as Google Drive. Claude can refer to and analyse relevant files to understand the subject better.
+- **What only we know:** We can provide information that is not available in the files but is important to the task. If Claude needs more clarity, it can ask follow-up questions to gather the missing information.
+
+## Refine the draft
+
+We should treat what Claude produces as a first draft, even when it looks complete. We can refine it further through the following approaches:
+
+- **Ask follow-up questions:** Explore the topic from a different angle or ask Claude to explain the reasoning behind its decisions.
+*Example:* "Why did you choose this approach? Are there any alternative solutions?"
+
+- **Give feedback:** Tell Claude what worked well and what needs improvement. This helps it produce a better version in the next draft.
+*Example:* "The explanation is good, but simplify the technical terms and add more practical examples."
+
+- **Add new information:** Provide additional details or decisions that were not covered in the initial prompt but are important to the task.
+*Example:* "Also consider that the application must support mobile devices and handle 10,000 concurrent users."
+
+### Verify the result
+
+Refining helps to shape the work to goal. Like any AI model, Claude makes mistake. We can verify the work before fully rely on it.
+
+- Accuracuy: Facts, numbers, date, quotes should match it's current source. We can ask claude to identify where the details come from and compare it or manually compare the result with source.
+- Complete: we can ask claude to identify if there is any details it missed, Are results fully aliged with what we asked or goals.
+- Reasoning: We can ask claude reason about the solution it made, 
