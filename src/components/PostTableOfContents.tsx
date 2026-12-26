@@ -47,7 +47,6 @@ function HeadingLinks({
                 bgcolor: isActive ? "action.selected" : "transparent",
                 color: isActive ? "primary.main" : "text.secondary",
                 fontSize: "0.875rem",
-                fontWeight: isActive ? 700 : 400,
                 lineHeight: 1.4,
                 "&:hover": {
                   color: "primary.main",
@@ -117,13 +116,15 @@ export default function PostTableOfContents({
       sx={{
         display: { xs: "none", lg: "block" },
         position: "sticky",
-        top: 96,
+        top: 120,
         alignSelf: "start",
-        maxHeight: "calc(100vh - 120px)",
-        overflowY: "auto",
         pl: 2,
         borderLeft: "1px solid",
         borderColor: "divider",
+        "@media (max-height: 640px)": {
+          maxHeight: "calc(100vh - 120px)",
+          overflowY: "auto",
+        },
       }}
     >
       <Typography
