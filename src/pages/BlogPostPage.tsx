@@ -1,4 +1,11 @@
-import { memo, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  memo,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useParams, Navigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -122,6 +129,8 @@ function BlogPostContent({ post }: { post: BlogPost }) {
   const [activeHeading, setActiveHeading] = useState(
     tocHeadings[0]?.id ?? "",
   );
+  const [readingProgress, setReadingProgress] = useState(0);
+  const articleRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (tocHeadings.length === 0 || typeof IntersectionObserver === "undefined") {
@@ -154,11 +163,78 @@ function BlogPostContent({ post }: { post: BlogPost }) {
     return () => observer.disconnect();
   }, [tocHeadings]);
 
+  useEffect(() => {
+    const article = articleRef.current;
+    if (!article) {
+      return;
+    }
+
+    let animationFrame = 0;
+    const updateProgress = () => {
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+      }
+
+      animationFrame = requestAnimationFrame(() => {
+        const articleTop = article.getBoundingClientRect().top + window.scrollY;
+        const articleHeight = article.offsetHeight;
+        const visibleArticleHeight = window.scrollY + window.innerHeight - articleTop;
+        const progress =
+          articleHeight === 0
+            ? 0
+            : Math.min(100, Math.max(0, (visibleArticleHeight / articleHeight) * 100));
+
+        setReadingProgress(Math.round(progress));
+        animationFrame = 0;
+      });
+    };
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+      }
+    };
+  }, []);
+
   return (
     <Container
       maxWidth="lg"
       sx={{ py: { xs: 3, md: 4 }, px: { xs: 1, sm: 2 } }}
     >
+      <Box
+        role="progressbar"
+        aria-label="Article reading progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={readingProgress}
+        sx={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          zIndex: (theme) => theme.zIndex.appBar + 1,
+          width: "100%",
+          height: 3,
+          pointerEvents: "none",
+        }}
+      >
+        <Box
+          sx={{
+            width: `${readingProgress}%`,
+            height: "100%",
+            bgcolor: "primary.main",
+            transition: "width 120ms linear",
+            "@media (prefers-reduced-motion: reduce)": {
+              transition: "none",
+            },
+          }}
+        />
+      </Box>
       <Box
         sx={{
           display: "grid",
@@ -185,8 +261,8 @@ function BlogPostContent({ post }: { post: BlogPost }) {
               borderRadius: 2,
             }}
           >
-            <Box component="article">
-              <Box component="header" sx={{ mb: 3 }}>
+            <Box component="article" ref={articleRef}>
+              <Box component="header" className="motion-enter" sx={{ mb: 3 }}>
                 <Typography
                   variant="h3"
                   component="h1"

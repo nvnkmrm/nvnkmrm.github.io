@@ -34,6 +34,7 @@ export default function AboutPage() {
     <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
       <Box
         component="header"
+        className="motion-enter"
         sx={{
           overflow: "hidden",
           color: "#fff",
