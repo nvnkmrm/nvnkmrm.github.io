@@ -7,7 +7,6 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
-import Link from "@mui/material/Link";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { getAllPosts, getAllTags } from "../lib/posts";
 import { colors } from "../theme/colors";
@@ -205,11 +204,24 @@ export default function HomePage() {
         >
           {recentPosts.map((post) => (
             <Card
+              component={RouterLink}
               key={post.slug}
+              to={`/blog/${post.slug}`}
+              aria-label={post.title}
               sx={{
                 height: "100%",
                 display: "flex",
                 flexDirection: "column",
+                color: "inherit",
+                textDecoration: "none",
+                "&:hover .post-card-title": {
+                  color: "primary.main",
+                },
+                "&:focus-visible": {
+                  outline: "3px solid",
+                  outlineColor: "primary.main",
+                  outlineOffset: 2,
+                },
               }}
             >
               <CardContent
@@ -239,21 +251,10 @@ export default function HomePage() {
                 <Typography
                   variant="h4"
                   component="h3"
+                  className="post-card-title"
                   sx={{ mb: 1, fontWeight: 600 }}
                 >
-                  <Link
-                    component={RouterLink}
-                    to={`/blog/${post.slug}`}
-                    underline="hover"
-                    color="text.primary"
-                    sx={{
-                      "&:hover": {
-                        color: "primary.main",
-                      },
-                    }}
-                  >
-                    {post.title}
-                  </Link>
+                  {post.title}
                 </Typography>
 
                 <Typography
@@ -276,14 +277,6 @@ export default function HomePage() {
                   ))}
                 </Stack>
 
-                <Button
-                  component={RouterLink}
-                  to={`/blog/${post.slug}`}
-                  size="small"
-                  sx={{ px: 0, minWidth: 0 }}
-                >
-                  Read more →
-                </Button>
               </CardContent>
             </Card>
           ))}
