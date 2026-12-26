@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { memo, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -19,6 +19,7 @@ import TagList from "../components/TagList.tsx";
 import CodeBlock from "../components/CodeBlock.tsx";
 import PostTableOfContents from "../components/PostTableOfContents";
 import type { BlogPost } from "../types/blog";
+import type { MarkdownHeading } from "../utils/markdownHeadings";
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
@@ -30,6 +31,64 @@ const markdownHeadingSizes: Record<HeadingTag, { xs: string; sm: string }> = {
   h5: { xs: "1rem", sm: "1.05rem" },
   h6: { xs: "0.95rem", sm: "1rem" },
 };
+
+const MarkdownBody = memo(function MarkdownBody({
+  content,
+  headings,
+}: {
+  content: string;
+  headings: MarkdownHeading[];
+}) {
+  const headingsByLine = new Map(
+    headings.map((heading) => [heading.line, heading]),
+  );
+  const renderHeading = (component: HeadingTag) =>
+    ({
+      children,
+      node,
+    }: {
+      children?: ReactNode;
+      node?: { position?: { start?: { line?: number } } };
+    }) => {
+      const line = node?.position?.start?.line;
+      const heading = line === undefined ? undefined : headingsByLine.get(line);
+
+      return (
+        <Typography
+          variant={component}
+          component={component}
+          id={heading?.id}
+          sx={{
+            mt: 3,
+            mb: 1.25,
+            fontSize: markdownHeadingSizes[component],
+            scrollMarginTop: "96px",
+          }}
+        >
+          {children}
+        </Typography>
+      );
+    };
+
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      rehypePlugins={[rehypeHighlight, rehypeRaw]}
+      components={{
+        h1: renderHeading("h1"),
+        h2: renderHeading("h2"),
+        h3: renderHeading("h3"),
+        h4: renderHeading("h4"),
+        h5: renderHeading("h5"),
+        h6: renderHeading("h6"),
+        code: ({ children, ...props }) => <code {...props}>{children}</code>,
+        pre: CodeBlock,
+      }}
+    >
+      {content}
+    </ReactMarkdown>
+  );
+});
 
 /**
  * Individual blog post page using MUI
@@ -94,37 +153,6 @@ function BlogPostContent({ post }: { post: BlogPost }) {
 
     return () => observer.disconnect();
   }, [tocHeadings]);
-
-  const headingsByLine = new Map(
-    headings.map((heading) => [heading.line, heading]),
-  );
-  const renderHeading = (component: HeadingTag) =>
-    ({
-      children,
-      node,
-    }: {
-      children?: ReactNode;
-      node?: { position?: { start?: { line?: number } } };
-    }) => {
-      const line = node?.position?.start?.line;
-      const heading = line === undefined ? undefined : headingsByLine.get(line);
-
-      return (
-        <Typography
-          variant={component}
-          component={component}
-          id={heading?.id}
-          sx={{
-            mt: 3,
-            mb: 1.25,
-            fontSize: markdownHeadingSizes[component],
-            scrollMarginTop: "96px",
-          }}
-        >
-          {children}
-        </Typography>
-      );
-    };
 
   return (
     <Container
@@ -230,24 +258,7 @@ function BlogPostContent({ post }: { post: BlogPost }) {
                   },
                 }}
               >
-                <ReactMarkdown
-                  remarkPlugins={[remarkGfm]}
-                  rehypePlugins={[rehypeHighlight, rehypeRaw]}
-                  components={{
-                    h1: renderHeading("h1"),
-                    h2: renderHeading("h2"),
-                    h3: renderHeading("h3"),
-                    h4: renderHeading("h4"),
-                    h5: renderHeading("h5"),
-                    h6: renderHeading("h6"),
-                    code: ({ children, ...props }) => (
-                      <code {...props}>{children}</code>
-                    ),
-                    pre: CodeBlock,
-                  }}
-                >
-                  {post.content}
-                </ReactMarkdown>
+                <MarkdownBody content={post.content} headings={headings} />
               </Box>
 
               <Divider sx={{ my: 3 }} />
