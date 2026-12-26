@@ -11,6 +11,7 @@ import WorkOutlineIcon from "@mui/icons-material/WorkOutline";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { Link as RouterLink } from "react-router-dom";
 import ProfilePhoto from "../components/ProfilePhoto";
+import { colors } from "../theme/colors";
 import profilePhoto from "../assets/naveen-kumar-profile.jpg";
 
 const platforms = ["Web", "Mobile", "Desktop"];
@@ -37,7 +38,7 @@ export default function AboutPage() {
           overflow: "hidden",
           color: "#fff",
           borderRadius: 3,
-          background: "linear-gradient(120deg, #176b48 0%, #087d91 100%)",
+          background: `linear-gradient(120deg, ${colors.heroGradient.from} 0%, ${colors.heroGradient.to} 100%)`,
         }}
       >
         <Stack

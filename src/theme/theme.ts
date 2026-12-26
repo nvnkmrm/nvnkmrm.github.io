@@ -1,4 +1,5 @@
 import { createTheme } from "@mui/material/styles";
+import { colors } from "./colors";
 
 export type ColorMode = "light" | "dark";
 
@@ -11,35 +12,7 @@ export function getTheme(mode: ColorMode) {
   return createTheme({
     palette: {
       mode,
-      primary: {
-        main: isDark ? "#60a5fa" : "#2563eb",
-        light: isDark ? "#93c5fd" : "#60a5fa",
-        dark: isDark ? "#3b82f6" : "#1e40af",
-        contrastText: isDark ? "#0b1220" : "#ffffff",
-      },
-      secondary: {
-        main: "#7c3aed",
-        light: "#a78bfa",
-        dark: "#5b21b6",
-      },
-      background: isDark
-        ? {
-            default: "#0b1220",
-            paper: "#111b2b",
-          }
-        : {
-            default: "#f8fafc",
-            paper: "#ffffff",
-          },
-      text: isDark
-        ? {
-            primary: "#e5e7eb",
-            secondary: "#a0aec0",
-          }
-        : {
-            primary: "#1e293b",
-            secondary: "#64748b",
-          },
+      ...colors[mode],
     },
     typography: {
       fontFamily: "var(--site-font-family)",
@@ -95,14 +68,12 @@ export function getTheme(mode: ColorMode) {
         styleOverrides: {
           root: {
             boxShadow:
-              isDark
-                ? "0 1px 3px rgb(0 0 0 / 0.3)"
-                : "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+              isDark ? colors.cardShadow.dark : colors.cardShadow.light,
             transition: "box-shadow 0.3s ease",
             "&:hover": {
               boxShadow: isDark
-                ? "0 10px 24px rgb(0 0 0 / 0.35)"
-                : "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+                ? colors.cardShadow.darkHover
+                : colors.cardShadow.lightHover,
             },
           },
         },

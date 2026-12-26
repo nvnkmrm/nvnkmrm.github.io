@@ -6,6 +6,7 @@ import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
+import { alpha } from "@mui/material/styles";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import LeafIcon from "../assets/leaf.svg?react";
@@ -31,10 +32,7 @@ export default function Header() {
         color="default"
         elevation={0}
         sx={{
-          bgcolor:
-            mode === "light"
-              ? "rgba(255, 255, 255, 0.82)"
-              : "rgba(11, 18, 32, 0.82)",
+          bgcolor: (theme) => alpha(theme.palette.background.paper, 0.9),
           backdropFilter: "blur(10px)",
           WebkitBackdropFilter: "blur(10px)",
           borderBottom: "1px solid",

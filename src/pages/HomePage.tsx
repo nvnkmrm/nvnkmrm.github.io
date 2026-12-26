@@ -10,6 +10,7 @@ import Stack from "@mui/material/Stack";
 import Link from "@mui/material/Link";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { getAllPosts, getAllTags } from "../lib/posts";
+import { colors } from "../theme/colors";
 import { formatDate } from "../utils/formatDate";
 
 /**
@@ -24,7 +25,7 @@ export default function HomePage() {
     <Box>
       <Box
         sx={{
-          background: "linear-gradient(120deg, #176b48 0%, #087d91 100%)",
+          background: `linear-gradient(120deg, ${colors.heroGradient.from} 0%, ${colors.heroGradient.to} 100%)`,
           color: "white",
           py: { xs: 4, md: 5 },
         }}
