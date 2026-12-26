@@ -42,6 +42,7 @@ export default function HomePage() {
             <Box>
               <Typography
                 variant="overline"
+                className="motion-enter"
                 sx={{
                   display: "block",
                   mb: 0.75,
@@ -55,17 +56,23 @@ export default function HomePage() {
               <Typography
                 variant="h1"
                 component="h1"
+                className="motion-enter motion-enter--delay-1"
                 sx={{ fontSize: { xs: "2rem", md: "2.5rem" }, mb: 1.25 }}
               >
                 Exploring, understanding, writing.
               </Typography>
               <Typography
                 variant="body1"
+                className="motion-enter motion-enter--delay-2"
                 sx={{ mb: 2.5, opacity: 0.9, maxWidth: 560 }}
               >
                 Curious about the technology behind it all.
               </Typography>
-              <Stack direction="row" spacing={1.25}>
+              <Stack
+                direction="row"
+                spacing={1.25}
+                className="motion-enter motion-enter--delay-3"
+              >
                 <Button
                   component={RouterLink}
                   to="/blog"
@@ -97,6 +104,7 @@ export default function HomePage() {
             </Box>
 
             <Box
+              className="motion-enter motion-enter--delay-4"
               sx={{
                 display: "flex",
                 flexDirection: "column",

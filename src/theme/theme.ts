@@ -69,12 +69,7 @@ export function getTheme(mode: ColorMode) {
           root: {
             boxShadow:
               isDark ? colors.cardShadow.dark : colors.cardShadow.light,
-            transition: "box-shadow 0.3s ease",
-            "&:hover": {
-              boxShadow: isDark
-                ? colors.cardShadow.darkHover
-                : colors.cardShadow.lightHover,
-            },
+            transition: "none",
           },
         },
       },

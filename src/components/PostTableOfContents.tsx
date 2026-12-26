@@ -48,6 +48,11 @@ function HeadingLinks({
                 color: isActive ? "primary.main" : "text.secondary",
                 fontSize: "0.875rem",
                 lineHeight: 1.4,
+                transition:
+                  "color 160ms ease, background-color 160ms ease, border-color 160ms ease",
+                "@media (prefers-reduced-motion: reduce)": {
+                  transition: "none",
+                },
                 "&:hover": {
                   color: "primary.main",
                   bgcolor: "action.hover",
