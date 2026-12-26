@@ -103,8 +103,8 @@ We should treat what Claude produces as a first draft, even when it looks comple
 
 ## Verify the result
 
-Refining helps to shape the work to goal. Like any AI model, Claude makes mistake. We can verify the work before fully rely on it.
+Refining helps shape the work to meet our goals. Like any AI model, Claude can make mistakes, so we should verify its work before fully relying on it.
 
-- Accuracuy: Facts, numbers, date, quotes should match it's current source. We can ask claude to identify where the details come from and compare it or manually compare the result with source.
-- Complete: we can ask claude to identify if there is any details it missed, Are results fully aliged with what we asked or goals.
-- Reasoning: We can ask claude reason about the solution it made, 
+- **Accuracy:** Facts, numbers, dates, and quotes should match their original and current sources. We can ask Claude to identify where the information comes from and cross-check it against the source, or verify it manually.
+- **Completeness:** We can ask Claude to identify any missing details and check whether the results fully align with what we asked for and the goals we want to achieve.
+- **Reasoning:** We can ask Claude to explain the reasoning behind its solution, including how it reached its conclusions and what assumptions it made. Its conclusions should be supported by facts and sound reasoning.
