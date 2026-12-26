@@ -101,7 +101,7 @@ We should treat what Claude produces as a first draft, even when it looks comple
 - **Add new information:** Provide additional details or decisions that were not covered in the initial prompt but are important to the task.
 *Example:* "Also consider that the application must support mobile devices and handle 10,000 concurrent users."
 
-### Verify the result
+## Verify the result
 
 Refining helps to shape the work to goal. Like any AI model, Claude makes mistake. We can verify the work before fully rely on it.
 

@@ -22,6 +22,15 @@ import type { BlogPost } from "../types/blog";
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
+const markdownHeadingSizes: Record<HeadingTag, { xs: string; sm: string }> = {
+  h1: { xs: "1.5rem", sm: "1.75rem" },
+  h2: { xs: "1.35rem", sm: "1.5rem" },
+  h3: { xs: "1.2rem", sm: "1.3rem" },
+  h4: { xs: "1.1rem", sm: "1.15rem" },
+  h5: { xs: "1rem", sm: "1.05rem" },
+  h6: { xs: "0.95rem", sm: "1rem" },
+};
+
 /**
  * Individual blog post page using MUI
  * Renders markdown content with syntax highlighting
@@ -102,9 +111,15 @@ function BlogPostContent({ post }: { post: BlogPost }) {
 
       return (
         <Typography
+          variant={component}
           component={component}
           id={heading?.id}
-          sx={{ mt: 3, mb: 1.25, fontWeight: 600, scrollMarginTop: "96px" }}
+          sx={{
+            mt: 3,
+            mb: 1.25,
+            fontSize: markdownHeadingSizes[component],
+            scrollMarginTop: "96px",
+          }}
         >
           {children}
         </Typography>
