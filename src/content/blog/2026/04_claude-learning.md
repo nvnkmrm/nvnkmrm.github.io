@@ -108,3 +108,7 @@ Refining helps shape the work to meet our goals. Like any AI model, Claude can m
 - **Accuracy:** Facts, numbers, dates, and quotes should match their original and current sources. We can ask Claude to identify where the information comes from and cross-check it against the source, or verify it manually.
 - **Completeness:** We can ask Claude to identify any missing details and check whether the results fully align with what we asked for and the goals we want to achieve.
 - **Reasoning:** We can ask Claude to explain the reasoning behind its solution, including how it reached its conclusions and what assumptions it made. Its conclusions should be supported by facts and sound reasoning.
+
+# Connectors
+
+ 
