@@ -24,6 +24,8 @@ Claude is a brilliant AI collaborator developed by Anthropic. What makes Claude 
 
 - **Available Across Platforms:** Claude is accessible through web browsers, mobile applications, and desktop applications. Users can access their conversations and work across supported platforms, with synchronization depending on their account and application settings.
 
+***
+
 # Claude Capabilities
 
 - **Writing and Content Creation:** Helps with writing social media posts, creating content, drafting emails, and preparing detailed reports and other professional documents.
@@ -38,6 +40,8 @@ Claude is a brilliant AI collaborator developed by Anthropic. What makes Claude 
 
 - **Taking Action:** Claude works through tasks using the apps and tools we give it access to, either once or on a schedule we choose. We can hand off tasks to Claude and review the work it completes.
 
+***
+
 # Ways to Access Claude
 
 - **Claude.ai** – Used for conversations, research, analysis, and creating or editing documents. It is a versatile tool for everyday tasks and productivity.
@@ -49,6 +53,8 @@ Claude is a brilliant AI collaborator developed by Anthropic. What makes Claude 
 - **Claude Design** – Converts sketches, wireframes, and screenshots into functional prototypes. These prototypes can then be handed over to developers, who can use them as a foundation for further development.
 
 - **Claude for Microsoft 365** – Integrates Claude with Microsoft 365 applications such as Word, Excel, and Outlook. It helps users create, edit, and draft documents, work with spreadsheets, manage emails, and share context across different applications to improve productivity.
+
+***
 
 # Making a Conversation with Claude
 
@@ -103,6 +109,8 @@ Refining helps shape the work to meet our goals. Like any AI model, Claude can m
 - **Completeness:** We can ask Claude to identify any missing details and check whether the results fully align with what we asked for and the goals we want to achieve.
 - **Reasoning:** We can ask Claude to explain the reasoning behind its solution, including how it reached its conclusions and what assumptions it made. Its conclusions should be supported by facts and sound reasoning.
 
+***
+
 # Connectors (Now called Plugins)
 
 Work-related live information is spread across multiple places, such as Google Drive, Gmail, chats, and calendars. This information changes frequently as we collaborate and work as a team. We can connect these apps to Claude so it can access the latest information and use it while working with us. These integrations are called **Connectors**.
@@ -137,7 +145,34 @@ After connecting Google Drive, it becomes available in Claude. You can then refe
 
 ## Permission for Connectors
 
-- We connect Claude to apps using your own account, so it has only the permissions you have.
+- We connect Claude to apps using your own account, so it has only the permissions we have.
 - When connecting an app, we can set the scope, choose which actions need prior approval, and decide how much autonomy to give Claude.
 - We can disconnect an app at any time, which immediately removes Claude's access to it.
 
+***
+
+# Artifacts
+
+Artifacts are shareable outputs that we create by collaborating with Claude. We can edit them and share them with others. Examples include docs, slides, sheets, designs, data and whiteboards. Claude builds artifacts using information from our conversations, files, and connected apps.
+
+![Claude creates a senior developer resume template in Claude Docs](/images/claude-learning/claude-resume-artifact.png)
+
+- **A first version** of the artifact is built from the context we have already given. We always have something to start with, so we're not starting from scratch.
+- **Edit without starting over.** We can edit or restructure the whole content without starting over.
+- We can revise the artifacts together when we have new information to add, so we can **always come back to them**.
+
+## Ways to Edit Artifacts
+
+We can edit artifacts in three ways:
+
+- Ask in the conversation.
+- Leave a comment and tag Claude.
+- Edit the artifacts manually.
+
+## Sharing Essentials
+
+- **Privacy:** Our artifacts stay private until we share them.
+- **Visibility:** Viewers don't see our conversation with Claude. Some older Team and Enterprise artifacts expose its files, so we check them before sharing.
+- **Least access:** We give only the access each person needs: View, Commenter, Contributor (adds or changes data) or Editor (can ask Claude for changes).
+- **Organization limits:** On Team and Enterprise, sharing outside the organization depends on whether it's allowed.
+- **Export:** An exported file is a separate copy and won't receive later updates.

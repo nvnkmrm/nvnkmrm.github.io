@@ -88,6 +88,33 @@ const MarkdownBody = memo(function MarkdownBody({
         h4: renderHeading("h4"),
         h5: renderHeading("h5"),
         h6: renderHeading("h6"),
+        hr: () => (
+          <Box
+            component="hr"
+            aria-hidden="true"
+            sx={{
+              position: "relative",
+              overflow: "visible",
+              height: "1px",
+              my: 7,
+              border: 0,
+              background: (theme) =>
+                `linear-gradient(90deg, transparent, ${theme.palette.divider} 20%, ${theme.palette.primary.main} 50%, ${theme.palette.divider} 80%, transparent)`,
+              "&::after": {
+                content: '""',
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                width: 8,
+                height: 8,
+                bgcolor: "background.paper",
+                border: "1px solid",
+                borderColor: "primary.main",
+                transform: "translate(-50%, -50%) rotate(45deg)",
+              },
+            }}
+          />
+        ),
         code: ({ children, ...props }) => <code {...props}>{children}</code>,
         pre: CodeBlock,
       }}
