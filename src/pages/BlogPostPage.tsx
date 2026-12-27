@@ -69,6 +69,13 @@ const MarkdownBody = memo(function MarkdownBody({
             mt: 3,
             mb: 1.25,
             fontSize: markdownHeadingSizes[component],
+            color: (theme) => {
+              if (component === "h1") return theme.palette.primary.main;
+              if (component === "h2") {
+                return theme.palette.mode === "dark" ? "#90caf9" : "#1565c0";
+              }
+              return theme.palette.text.primary;
+            },
             scrollMarginTop: "96px",
           }}
         >
@@ -293,7 +300,11 @@ function BlogPostContent({ post }: { post: BlogPost }) {
                 <Typography
                   variant="h3"
                   component="h1"
-                  sx={{ mb: 1, fontWeight: 700 }}
+                  sx={{
+                    mb: 1,
+                    fontWeight: 700,
+                    color: "primary.main",
+                  }}
                 >
                   {post.title}
                 </Typography>
