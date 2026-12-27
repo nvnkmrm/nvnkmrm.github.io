@@ -18,22 +18,22 @@ export function getTheme(mode: ColorMode) {
       fontFamily: "var(--site-font-family)",
       h1: {
         fontSize: "2.5rem",
-        fontWeight: 700,
+        fontWeight: 550,
         lineHeight: 1.15,
       },
       h2: {
         fontSize: "1.9rem",
-        fontWeight: 700,
+        fontWeight: 530,
         lineHeight: 1.25,
       },
       h3: {
         fontSize: "1.55rem",
-        fontWeight: 600,
+        fontWeight: 450,
         lineHeight: 1.3,
       },
       h4: {
         fontSize: "1.3rem",
-        fontWeight: 600,
+        fontWeight: 450,
         lineHeight: 1.35,
       },
       body1: {
