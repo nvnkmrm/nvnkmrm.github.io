@@ -313,10 +313,20 @@ function BlogPostContent({ post }: { post: BlogPost }) {
               <Divider sx={{ my: 3 }} />
 
               <Box
+                className="post-content"
                 sx={{
+                  minWidth: 0,
                   "& p": {
                     mb: 1.5,
                     lineHeight: 1.65,
+                  },
+                  "& img": {
+                    display: "block",
+                    width: "100%",
+                    maxWidth: "100%",
+                    height: "auto",
+                    borderRadius: 1,
+                    my: 3,
                   },
                   "& ul, & ol": {
                     mb: 1.5,

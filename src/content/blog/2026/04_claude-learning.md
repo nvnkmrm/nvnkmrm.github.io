@@ -109,6 +109,41 @@ Refining helps shape the work to meet our goals. Like any AI model, Claude can m
 - **Completeness:** We can ask Claude to identify any missing details and check whether the results fully align with what we asked for and the goals we want to achieve.
 - **Reasoning:** We can ask Claude to explain the reasoning behind its solution, including how it reached its conclusions and what assumptions it made. Its conclusions should be supported by facts and sound reasoning.
 
-# Connectors
+# Connectors (Now called Plugins)
 
- 
+Work-related live information is spread across multiple places, such as Google Drive, Gmail, chats, and calendars. This information changes frequently as we collaborate and work as a team. We can connect these apps to Claude so it can access the latest information and use it while working with us. These integrations are called **Connectors**.
+
+Connectors bring several capabilities to Claude:
+
+- **Up-to-date information:** Claude can access the latest information from connected apps and use it while working with us.
+- **Sources we can check:** We can check where Claude gets its information from. If Claude does not provide the sources proactively, we can ask it to show them.
+- **Changes we can approve:** Claude can also make changes in connected apps, such as sending messages in Slack or updating data in Google Sheets. Depending on the permissions granted, Claude may ask for our approval before making these changes.
+
+## Set Up a Connector
+
+To add a connector, open Claude and select **Plugins** from the `+` menu in the prompt box.
+
+![Open Plugins from the Claude prompt menu](/images/claude-learning/plus-menu.png)
+
+The Plugins window lists the plugins included in your account under **Your plugins**, with a **Popular plugins** section for discovering other integrations.
+
+![Browse available Claude plugins](/images/claude-learning/popular-plugins.png)
+
+Choose an integration to open its details and begin setup. For example, Google Drive is listed as a connector from Google:
+
+![Google Drive listed as a Claude plugin](/images/claude-learning/claude-plugins.png)
+
+Claude then asks you to sign in with Google and review the access the connector will receive. Grant access only for the actions and data you are comfortable using:
+
+![Review Claude's Google Drive permissions](/images/claude-learning/google-drive-permissions.png)
+
+After connecting Google Drive, it becomes available in Claude. You can then refer to files in the prompt while Claude uses the integration and the permissions you granted:
+
+![Using the Google Drive connector in a Claude conversation](/images/claude-learning/google-drive-example.png)
+
+## Permission for Connectors
+
+- We connect Claude to apps using your own account, so it has only the permissions you have.
+- When connecting an app, we can set the scope, choose which actions need prior approval, and decide how much autonomy to give Claude.
+- We can disconnect an app at any time, which immediately removes Claude's access to it.
+
