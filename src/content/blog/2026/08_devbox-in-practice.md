@@ -1,6 +1,6 @@
 ---
 title: "Using devbox with Python"
-description: "Using devbox on a real project: the modern Python stack with uv and pyproject.toml, a hands-on exercise, CI/CD integration, and how devbox fits alongside Docker."
+description: "Take devbox into a real Python project and see how uv, pyproject.toml, CI/CD, and Docker share the development workflow."
 date: "2026-12-28"
 tags: ["devbox", "Python", "uv", "CI/CD", "Docker"]
 author: "Naveen Kumar"

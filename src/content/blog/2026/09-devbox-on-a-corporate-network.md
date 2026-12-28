@@ -1,6 +1,6 @@
 ---
 title: "devbox on a Corporate Network"
-description: "What artifact managers are, why companies use them, and how to configure devbox, Nix, and uv to work through a corporate binary cache and PyPI proxy."
+description: "Learn how devbox, Nix, and uv work behind a corporate firewall when internal artifact managers replace public registries."
 date: "2026-12-28"
 tags: ["devbox", "Nix", "uv", "Artifact Manager", "Corporate Network"]
 author: "Naveen Kumar"

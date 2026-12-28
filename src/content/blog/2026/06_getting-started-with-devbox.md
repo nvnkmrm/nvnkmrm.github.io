@@ -1,6 +1,6 @@
 ---
 title: "Getting Started with devbox"
-description: "Why devbox exists, how to install it, and the core building blocks: isolated shells, pinned versions, env variables, init hooks, run scripts, and local services."
+description: "Follow a first devbox setup, from isolated project shells and pinned tools to environment variables and repeatable local services."
 date: "2026-12-28"
 tags: ["devbox", "Nix", "Developer Tools"]
 author: "Naveen Kumar"

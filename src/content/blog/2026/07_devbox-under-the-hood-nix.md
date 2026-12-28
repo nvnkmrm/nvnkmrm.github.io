@@ -1,6 +1,6 @@
 ---
 title: "How Nix Works with devbox"
-description: "What happens when we run devbox shell: reproducibility, the Nix store, content hashes, content-addressable storage, and the binary cache."
+description: "Trace a devbox shell from a project lockfile through the Nix store and binary cache to see why builds can be reproducible."
 date: "2026-12-28"
 tags: ["devbox", "Nix", "Developer Tools"]
 author: "Naveen Kumar"
