@@ -18,9 +18,9 @@ This is **part 1 of a 4-part series** on devbox. In this post, we cover:
 
 > **The series**
 > 1. **Getting Started with devbox — Core Concepts** ← we are here
-> 2. [devbox Under the Hood — How Nix Works](./02-devbox-under-the-hood-nix.md)
-> 3. [devbox in Practice — Python, CI/CD, and Docker](./03-devbox-in-practice.md)
-> 4. [devbox on a Corporate Network](./04-devbox-on-a-corporate-network.md)
+> 2. [devbox Under the Hood — How Nix Works](./07_devbox-under-the-hood-nix.md)
+> 3. [devbox in Practice — Python, CI/CD, and Docker](./08_devbox-in-practice.md)
+> 4. [devbox on a Corporate Network](./09-devbox-on-a-corporate-network.md)
 
 
 # The Problem devbox Solves
@@ -64,7 +64,7 @@ Key properties:
 - **Isolated** — Tools exist only inside the project's shell. The host system is untouched.
 - **Reproducible** — We pin exact versions. Every developer and every CI server gets byte-for-byte identical tools.
 - **Declarative** — We describe what the project needs in `devbox.json`. devbox figures out how to deliver it.
-- **Powered by Nix** — The most reliable package manager around (we dig into this in [part 2](./02-devbox-under-the-hood-nix.md)).
+- **Powered by Nix** — The most reliable package manager around (we dig into this in [part 2](./07_devbox-under-the-hood-nix.md)).
 
 
 # Installation and First Run
@@ -203,7 +203,7 @@ devbox run -- ruff --version
 # ruff 0.9.2
 ```
 
-Beyond the version number, `devbox.lock` (auto-generated and committed to git) stores the **exact Nix store hash** of every package. That's more precise than a version string — it pins the specific compiled binary, not just the label. We explain why in [part 2](./02-devbox-under-the-hood-nix.md#why-hash-the-speed-and-exactness-problem).
+Beyond the version number, `devbox.lock` (auto-generated and committed to git) stores the **exact Nix store hash** of every package. That's more precise than a version string — it pins the specific compiled binary, not just the label. We explain why in [part 2](./07_devbox-under-the-hood-nix.md#why-hash-the-speed-and-exactness-problem).
 
 
 ## env Variables
@@ -338,7 +338,7 @@ The CI pipeline step is identical to what we type locally:
 - Upgrading a tool (e.g. `ruff@0.9.3`) is a one-line change. CI and every developer pick it up on the next `devbox install`.
 - No more "please update your ruff" messages on Slack.
 
-We wire this into a full CI pipeline in [part 3](./03-devbox-in-practice.md#cicd-integration).
+We wire this into a full CI pipeline in [part 3](./08_devbox-in-practice.md#cicd-integration).
 
 
 ## devbox services (Local Services Without Docker)
@@ -386,7 +386,7 @@ processes:
       command: "pg_ctl stop -D $PGDATA"
 ```
 
-Wondering when to use this instead of Docker Compose? We compare them in [part 3](./03-devbox-in-practice.md#devbox-services-vs-docker-compose).
+Wondering when to use this instead of Docker Compose? We compare them in [part 3](./08_devbox-in-practice.md#devbox-services-vs-docker-compose).
 
 
 # Quick Reference
@@ -420,4 +420,4 @@ devbox services restart postgresql  # restart a specific service
 
 We now have a working devbox project with pinned tools, environment variables, automatic setup, shared scripts, and a local database.
 
-But why is `devbox shell` instant after the first run? And how can devbox promise *byte-for-byte* identical tools? In **[part 2 — devbox Under the Hood](./02-devbox-under-the-hood-nix.md)**, we look at Nix, content hashes, and the binary cache.
+But why is `devbox shell` instant after the first run? And how can devbox promise *byte-for-byte* identical tools? In **[part 2 — devbox Under the Hood](./07_devbox-under-the-hood-nix.md)**, we look at Nix, content hashes, and the binary cache.

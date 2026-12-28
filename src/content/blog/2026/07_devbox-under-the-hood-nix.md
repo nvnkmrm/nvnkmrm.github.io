@@ -8,7 +8,7 @@ series: "devbox"
 order: 2
 ---
 
-In [part 1](./01-getting-started-with-devbox.md), we used devbox to get isolated, pinned tools for a project. devbox is a user-friendly wrapper around **Nix** — a powerful but notoriously steep package manager. We don't need to understand Nix for day-to-day devbox usage, but knowing what's going on underneath explains why `devbox shell` is instant after the first run and why the environment is so reliably consistent.
+In [part 1](./06_getting-started-with-devbox.md), we used devbox to get isolated, pinned tools for a project. devbox is a user-friendly wrapper around **Nix** — a powerful but notoriously steep package manager. We don't need to understand Nix for day-to-day devbox usage, but knowing what's going on underneath explains why `devbox shell` is instant after the first run and why the environment is so reliably consistent.
 
 This is **part 2 of a 4-part series** on devbox. In this post, we cover:
 
@@ -19,10 +19,10 @@ This is **part 2 of a 4-part series** on devbox. In this post, we cover:
 - What the generated `.devbox/` folder is
 
 > **The series**
-> 1. [Getting Started with devbox — Core Concepts](./01-getting-started-with-devbox.md)
+> 1. [Getting Started with devbox — Core Concepts](./06_getting-started-with-devbox.md)
 > 2. **devbox Under the Hood — How Nix Works** ← we are here
-> 3. [devbox in Practice — Python, CI/CD, and Docker](./03-devbox-in-practice.md)
-> 4. [devbox on a Corporate Network](./04-devbox-on-a-corporate-network.md)
+> 3. [devbox in Practice — Python, CI/CD, and Docker](./08_devbox-in-practice.md)
+> 4. [devbox on a Corporate Network](./09-devbox-on-a-corporate-network.md)
 
 
 # Reproducibility
@@ -208,7 +208,7 @@ Packages stay in `/nix/store/` permanently until we clean up with `nix-collect-g
 
 **Step 2 — Remote Binary Cache (Substituters)**
 
-If not found locally, Nix checks the remote binary caches listed in `substituters`. By default that's the public `https://cache.nixos.org`, which hosts pre-built binaries for the vast majority of common packages. Companies often put their own cache in front of it — we cover that in [part 4](./04-devbox-on-a-corporate-network.md).
+If not found locally, Nix checks the remote binary caches listed in `substituters`. By default that's the public `https://cache.nixos.org`, which hosts pre-built binaries for the vast majority of common packages. Companies often put their own cache in front of it — we cover that in [part 4](./09-devbox-on-a-corporate-network.md).
 
 **Step 3 — Build from Source (Last Resort)**
 
@@ -282,4 +282,4 @@ nix-collect-garbage -d                # also delete old profile generations (can
 
 # What's Next
 
-Now we know why devbox is fast and reproducible. In **[part 3 — devbox in Practice](./03-devbox-in-practice.md)**, we put it to work: a modern Python stack with uv, a hands-on project, CI/CD, and how devbox fits alongside Docker.
+Now we know why devbox is fast and reproducible. In **[part 3 — devbox in Practice](./08_devbox-in-practice.md)**, we put it to work: a modern Python stack with uv, a hands-on project, CI/CD, and how devbox fits alongside Docker.

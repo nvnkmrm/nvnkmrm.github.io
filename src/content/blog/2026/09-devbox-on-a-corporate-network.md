@@ -18,9 +18,9 @@ This is **part 4 of a 4-part series** on devbox. In this post, we cover:
 - Why we let uv manage Python instead of Nix
 
 > **The series**
-> 1. [Getting Started with devbox — Core Concepts](./01-getting-started-with-devbox.md)
-> 2. [devbox Under the Hood — How Nix Works](./02-devbox-under-the-hood-nix.md)
-> 3. [devbox in Practice — Python, CI/CD, and Docker](./03-devbox-in-practice.md)
+> 1. [Getting Started with devbox — Core Concepts](./06_getting-started-with-devbox.md)
+> 2. [devbox Under the Hood — How Nix Works](./07_devbox-under-the-hood-nix.md)
+> 3. [devbox in Practice — Python, CI/CD, and Docker](./08_devbox-in-practice.md)
 > 4. **devbox on a Corporate Network** ← we are here
 
 
@@ -114,7 +114,7 @@ The artifact manager isn't just a proxy — it's the company's **gate** for all 
 | **Cloudsmith** | Cloudsmith | SaaS option; broad format support |
 | **Gitea / Forgejo Packages** | Open source | Self-hosted, lightweight; Docker, npm, PyPI |
 
-Any of these that support the Nix format can act as a Nix binary cache substituter (as can AWS S3 with Nix signing, or a self-hosted [Attic](https://github.com/zhaofengli/attic) server). The URL and authentication method differ, but the concept is the same: Nix asks "do you have hash X?" and the artifact manager answers yes or no. (We covered how Nix uses hashes in [part 2](./02-devbox-under-the-hood-nix.md#how-nix-finds-packages--the-cache-hierarchy).)
+Any of these that support the Nix format can act as a Nix binary cache substituter (as can AWS S3 with Nix signing, or a self-hosted [Attic](https://github.com/zhaofengli/attic) server). The URL and authentication method differ, but the concept is the same: Nix asks "do you have hash X?" and the artifact manager answers yes or no. (We covered how Nix uses hashes in [part 2](./07_devbox-under-the-hood-nix.md#how-nix-finds-packages--the-cache-hierarchy).)
 
 
 # Setting Up devbox on a Corporate Machine
@@ -189,7 +189,7 @@ On macOS, installing `python@3` via Nix involves a patching step that can trigge
 "packages": ["uv@latest", "ruff@0.9.2", "postgresql@16"]
 ```
 
-With `requires-python = ">=3.13"` in `pyproject.toml`, `uv sync` (running via `init_hook`) downloads Python 3.13 through the corporate PyPI proxy automatically — no Nix build step, no source compilation. (We explained how uv manages Python in [part 3](./03-devbox-in-practice.md#uv-vs-pip).)
+With `requires-python = ">=3.13"` in `pyproject.toml`, `uv sync` (running via `init_hook`) downloads Python 3.13 through the corporate PyPI proxy automatically — no Nix build step, no source compilation. (We explained how uv manages Python in [part 3](./08_devbox-in-practice.md#uv-vs-pip).)
 
 
 # The Corporate Setup End-to-End
@@ -219,9 +219,9 @@ Everything flows through the company's artifact manager. No direct internet acce
 
 Across these four posts, we went from "works on my machine" to a fully reproducible environment that runs the same everywhere:
 
-1. **[Core concepts](./01-getting-started-with-devbox.md)** — isolated shells, pinned versions, env, init hooks, scripts, and services
-2. **[Under the hood](./02-devbox-under-the-hood-nix.md)** — Nix, content hashes, and the binary cache
-3. **[In practice](./03-devbox-in-practice.md)** — the modern Python stack, CI/CD, and Docker
+1. **[Core concepts](./06_getting-started-with-devbox.md)** — isolated shells, pinned versions, env, init hooks, scripts, and services
+2. **[Under the hood](./07_devbox-under-the-hood-nix.md)** — Nix, content hashes, and the binary cache
+3. **[In practice](./08_devbox-in-practice.md)** — the modern Python stack, CI/CD, and Docker
 4. **Corporate networks** — artifact managers, binary caches, and PyPI proxies
 
 When a colleague clones our repo and runs `devbox shell`, they get **byte-for-byte identical tools** — at home, in CI, or behind a corporate firewall. That's the devbox promise.

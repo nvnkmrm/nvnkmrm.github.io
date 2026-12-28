@@ -7,6 +7,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import CodeBlock from "./CodeBlock";
 import type { MarkdownHeading } from "../utils/markdownHeadings";
+import { resolveBlogPostLink } from "../utils/blogLinks";
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
@@ -75,6 +76,11 @@ const BlogPostMarkdown = memo(function BlogPostMarkdown({
         h4: renderHeading("h4"),
         h5: renderHeading("h5"),
         h6: renderHeading("h6"),
+        a: ({ href, children, ...props }) => (
+          <a {...props} href={resolveBlogPostLink(href)}>
+            {children}
+          </a>
+        ),
         hr: () => (
           <Box
             component="hr"

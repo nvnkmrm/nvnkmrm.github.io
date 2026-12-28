@@ -8,7 +8,7 @@ series: "devbox"
 order: 3
 ---
 
-In [part 1](./01-getting-started-with-devbox.md), we learned the core devbox concepts, and in [part 2](./02-devbox-under-the-hood-nix.md) we saw how Nix makes them work. Now we put devbox to work on a real project.
+In [part 1](./06_getting-started-with-devbox.md), we learned the core devbox concepts, and in [part 2](./07_devbox-under-the-hood-nix.md) we saw how Nix makes them work. Now we put devbox to work on a real project.
 
 This is **part 3 of a 4-part series** on devbox. In this post, we cover:
 
@@ -19,10 +19,10 @@ This is **part 3 of a 4-part series** on devbox. In this post, we cover:
 - Auto-activating the environment with direnv
 
 > **The series**
-> 1. [Getting Started with devbox — Core Concepts](./01-getting-started-with-devbox.md)
-> 2. [devbox Under the Hood — How Nix Works](./02-devbox-under-the-hood-nix.md)
+> 1. [Getting Started with devbox — Core Concepts](./06_getting-started-with-devbox.md)
+> 2. [devbox Under the Hood — How Nix Works](./07_devbox-under-the-hood-nix.md)
 > 3. **devbox in Practice — Python, CI/CD, and Docker** ← we are here
-> 4. [devbox on a Corporate Network](./04-devbox-on-a-corporate-network.md)
+> 4. [devbox on a Corporate Network](./09-devbox-on-a-corporate-network.md)
 
 
 # The Modern Python Stack
@@ -223,7 +223,7 @@ testpaths = ["."]
 python_files = ["test_*.py"]
 ```
 
-When `uv sync` runs (via `init_hook`), it downloads Python 3.13 and creates the `.venv`. No Nix Python patching needed — which turns out to matter on corporate networks (see [part 4](./04-devbox-on-a-corporate-network.md#let-uv-manage-python--not-nix)).
+When `uv sync` runs (via `init_hook`), it downloads Python 3.13 and creates the `.venv`. No Nix Python patching needed — which turns out to matter on corporate networks (see [part 4](./09-devbox-on-a-corporate-network.md#let-uv-manage-python--not-nix)).
 
 ## Running Everything
 
@@ -405,4 +405,4 @@ direnv allow .              # trust the .envrc (run once per project)
 
 # What's Next
 
-Everything so far assumes we can reach `cache.nixos.org` and `pypi.org` directly. On a corporate network, that's often not the case. In **[part 4 — devbox on a Corporate Network](./04-devbox-on-a-corporate-network.md)**, we look at artifact managers and how to point devbox, Nix, and uv at them.
+Everything so far assumes we can reach `cache.nixos.org` and `pypi.org` directly. On a corporate network, that's often not the case. In **[part 4 — devbox on a Corporate Network](./09-devbox-on-a-corporate-network.md)**, we look at artifact managers and how to point devbox, Nix, and uv at them.
