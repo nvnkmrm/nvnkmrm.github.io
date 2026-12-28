@@ -45,8 +45,8 @@ With Nix/devbox:
 # devbox.json says:
 "postgresql@16"
 
-# Nix resolves this to an exact hash:
-/nix/store/6l498xrh9z690js5zmd3p2ps0r00ri9p-postgresql-16.5
+# Nix resolves this to a store path derived from the locked inputs:
+/nix/store/<store-hash>-postgresql-16.5
 
 # The lock file records the resolved package inputs
 ```
@@ -64,10 +64,10 @@ Binary (executable file)   ← this is what Nix stores
 Running process
 ```
 
-Nix keeps every binary in the **Nix store** at `/nix/store/`. Each package gets its own subfolder, with a unique hash in its name:
+Nix keeps package outputs in the **Nix store** at `/nix/store/`. Each output gets its own subfolder, identified by a hash derived from its build inputs:
 
 ```
-/nix/store/6l498xrh9z690js5zmd3p2ps0r00ri9p-postgresql-16.5/
+/nix/store/<store-hash>-postgresql-16.5/
 └── bin/
     ├── postgres    ← the database server binary
     ├── psql        ← the CLI client binary
@@ -75,12 +75,12 @@ Nix keeps every binary in the **Nix store** at `/nix/store/`. Each package gets 
     └── initdb      ← the database initialiser binary
 ```
 
-That long string is part of the store path Nix uses to identify this build. The path is derived from the build inputs, so changing an input produces a different path.
+The hash is part of the store path Nix uses to identify this build. The path is derived from the relevant build inputs, so changing one of those inputs generally produces a different path.
 
 
 # How Nix Uses Hashes
 
-A hash is a fixed-length fingerprint of its input. Change a single byte, and the hash changes completely. This solves a real problem:
+A cryptographic hash is a fixed-length fingerprint of its input. A secure hash is designed so that a small input change produces a different fingerprint in an unpredictable way. This solves a real problem:
 
 **Without hashing:**
 ```
@@ -93,41 +93,41 @@ A hash is a fixed-length fingerprint of its input. Change a single byte, and the
 
 **With hashing:**
 ```
-"Do we have 6l498xrh9z690js5zmd3p2ps0r00ri9p?"
+"Do we have <store-hash>-postgresql-16.5?"
 → Check if that folder exists in /nix/store/
 → Found? Use it instantly.
 → Not found? Download it.
 → Fast and exact.
 ```
 
-Nix computes this hash from the **entire build recipe**:
+Nix derives a store path from the **derivation**: a description of the build inputs and recipe. The derivation can include source references, a compiler, build flags, dependencies, and the build script.
 
 ```
-Input to hash:
-├── Source code URL + checksum  (postgresql-16.5.tar.gz)
+Inputs referenced by the derivation:
+├── Source URL and checksum      (postgresql-16.5.tar.gz)
 ├── Compiler version            (gcc 13.2)
 ├── All build flags             (./configure --with-openssl ...)
 ├── All dependencies            (openssl, readline, zlib...)
-│   └── each dependency's hash  (recursive!)
+│   └── each dependency's store path
 └── Build script                (the Nix derivation)
 
-SHA-256 of all that → 6l498xrh9z690js5zmd3p2ps0r00ri9p
+Derivation hash → /nix/store/<store-hash>-postgresql-16.5
 ```
 
-If even one byte changes anywhere in that tree, the hash changes:
+If a build input or relevant derivation field changes, Nix normally produces a different store path:
 
 ```
-PostgreSQL 16.5 (normal build)      → 6l498xrh9z690js5zmd3p2ps0r00ri9p
-PostgreSQL 16.5 (different flags)   → a7f391bc2d1e8f4c09b2d7e3...
-PostgreSQL 16.4                     → 9m2kp5qr8t1nv6wy4s0uc3...
+PostgreSQL 16.5 (normal build)      → <store-hash-a>-postgresql-16.5
+PostgreSQL 16.5 (different flags)   → <store-hash-b>-postgresql-16.5
+PostgreSQL 16.4                     → <store-hash-c>-postgresql-16.4
 ```
 
-The lock file records the resolved inputs, not only a human-readable version label.
+The lock file records the resolved package inputs and references, not only a human-readable version label. Nix uses these references to resolve the derivations and store paths.
 
 
 # Content-Addressed Storage
 
-Nix is built on **Content Addressable Storage (CAS)**: the address *is* the content fingerprint.
+Nix's store uses content-derived identities in a broader sense: package locations are derived from locked build inputs, and fixed-output derivations use the expected output content hash. Ordinary derivation output paths are derived from their derivations, rather than by directly hashing the final output bytes.
 
 **Traditional storage (location-addressed):**
 ```
@@ -138,13 +138,13 @@ Nix is built on **Content Addressable Storage (CAS)**: the address *is* the cont
 
 **CAS (content-addressed):**
 ```
-/nix/store/6l498xrh9z690js5zmd3p2ps0r00ri9p-postgresql-16.5
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-           the address IS the content fingerprint
-           same address = same content. always. forever.
+/nix/store/<store-hash>-postgresql-16.5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           the address is derived from the build inputs
+           ordinary builds and fixed-output builds use different identity rules
 ```
 
-If the content changes, the address changes. The same address can never point to different content — accidentally overwriting a package is structurally impossible.
+For a given derivation and inputs, Nix uses a deterministic store path. Normal Nix operations keep store paths read-only and prevent accidental overwrites. A store path is not always a direct fingerprint of the final output bytes: for ordinary derivations, it is derived from the derivation inputs.
 
 Content-addressed storage is also used by other tools:
 
@@ -153,20 +153,21 @@ Content-addressed storage is also used by other tools:
 | **Git** | Every commit, file, and tree stored by SHA-1/SHA-256 |
 | **Docker** | Every image layer stored by SHA-256 |
 | **npm/uv lock files** | Pin exact tarball hashes |
-| **Nix** | Every build artifact, including all transitive dependencies |
+| **Nix** | Separate store paths for build outputs and dependencies, linked through their derivations |
 
 **How Nix's store differs from Docker images:**
 
-Docker hashes each layer independently. Nix hashes the **entire dependency graph recursively**:
+Docker identifies image manifests and layers by their own hashes. Nix identifies ordinary build outputs from the derivation and the store paths of its inputs:
 
 ```
-postgresql-16.5 hash includes:
-└── openssl hash includes:
-    └── glibc hash includes:
-        └── linux-headers hash
+PostgreSQL derivation
+└── references its build dependencies
+    ├── openssl store path
+    ├── glibc store path
+    └── compiler store path
 ```
 
-Change anything deep in the tree and every hash above it changes too. Docker doesn't track this: two images can share the same tag while differing in their transitive dependencies.
+Changing a dependency or build input in a derivation can change the resulting store path. Docker content can also be verified from immutable hashes, but image tags and Nix store paths represent their dependencies differently.
 
 
 # Find Packages
@@ -195,7 +196,7 @@ ls /nix/store/ | grep postgresql
 nix path-info $(which postgres)
 ```
 
-Packages stay in `/nix/store/` permanently until we clean up with `nix-collect-garbage`.
+Store entries remain in `/nix/store/` until they become unreachable and we run `nix-collect-garbage`.
 
 **Step 2 — Remote Binary Cache (Substituters)**
 
@@ -203,9 +204,9 @@ If not found locally, Nix checks the remote binary caches listed in `substituter
 
 **Step 3 — Build from Source (Last Resort)**
 
-If a package isn't in any cache, Nix compiles it from scratch. This is:
+If a package isn't in any cache, Nix may build it from source using a derivation. This is:
 - **Slow** — minutes to hours depending on the package
-- **Failure-prone** — requires network access during compilation, which TLS inspection can block on corporate networks
+- **Failure-prone** — build dependencies and network access may be restricted on corporate networks
 
 
 # The .devbox Folder
@@ -217,7 +218,7 @@ Running `devbox install` or `devbox shell` generates a `.devbox/` directory. We 
 ├── gen/
 │   ├── flake/
 │   │   ├── flake.nix       ← pure Nix config (what actually drives everything)
-│   │   └── flake.lock      ← exact Nix store hashes for every package
+│   │   └── flake.lock      ← locked inputs for the generated Nix configuration
 │   └── scripts/
 │       ├── test.sh         ← devbox run scripts, compiled to shell scripts
 │       └── lint.sh
@@ -239,20 +240,20 @@ The files in the project and the Nix store have different roles:
 
 ```
 Our Machine
-├── /nix/store/          ← immutable, content-addressed, shared by all projects
+├── /nix/store/          ← read-only store convention, shared by all projects
 │   ├── abc123-python-3.13/
 │   ├── def456-ruff-0.9.2/
 │   └── ghi789-postgresql-16.5/
 │
 └── ~/learning-devbox/   ← our project
     ├── devbox.json      ← "we need uv, ruff, postgresql" (committed)
-    ├── devbox.lock      ← exact Nix hashes (committed)
+    ├── devbox.lock      ← resolved package inputs (committed)
     ├── .devbox/         ← generated Nix config + local DB data (gitignored)
     └── ...
 ```
 
 When we run `devbox shell`:
-1. Nix reads `devbox.lock` and resolves hashes
+1. Nix reads the resolved inputs and derives the required store paths
 2. Missing packages are downloaded to `/nix/store/`
 3. The `PATH` is updated to point at the right `/nix/store/` paths
 4. `init_hook` runs

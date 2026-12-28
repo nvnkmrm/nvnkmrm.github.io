@@ -176,3 +176,14 @@ We can edit artifacts in three ways:
 - **Least access:** We give only the access each person needs: View, Commenter, Contributor (adds or changes data) or Editor (can ask Claude for changes).
 - **Organization limits:** On Team and Enterprise, sharing outside the organization depends on whether it's allowed.
 - **Export:** An exported file is a separate copy and won't receive later updates.
+
+***
+
+# Projects
+
+In Claude's new projects (currently in beta), you can keep related work in one place. Claude acts as a coordinator: it breaks your requests into tasks, runs them in separate threads, which can work in parallel, and brings the results together. The project's instructions and memory help new threads build on earlier work. In short, a project contains a main conversation and its threads. Each thread is a full working session for one task, and it can use sub-agents to handle smaller side tasks. Sub-agents report back to their thread, and threads report back to the coordinator.
+
+**Project → coordinator → threads → sub-agents (when needed)**
+
+
+
