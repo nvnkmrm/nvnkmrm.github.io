@@ -6,6 +6,7 @@ import rehypeRaw from "rehype-raw";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import CodeBlock from "./CodeBlock";
+import markdownTableComponents from "./MarkdownTable";
 import type { MarkdownHeading } from "../utils/markdownHeadings";
 import { resolveBlogPostLink } from "../utils/blogLinks";
 
@@ -109,6 +110,7 @@ const BlogPostMarkdown = memo(function BlogPostMarkdown({
             }}
           />
         ),
+        ...markdownTableComponents,
         code: ({ children, ...props }) => <code {...props}>{children}</code>,
         pre: CodeBlock,
       }}
