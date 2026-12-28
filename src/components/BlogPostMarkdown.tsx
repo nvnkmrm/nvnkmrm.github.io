@@ -55,6 +55,7 @@ const BlogPostMarkdown = memo(function BlogPostMarkdown({
               if (component === "h2") {
                 return theme.palette.mode === "dark" ? "#90caf9" : "#1565c0";
               }
+              if (component === "h3") return theme.palette.secondary.main;
               return theme.palette.text.primary;
             },
             scrollMarginTop: "96px",

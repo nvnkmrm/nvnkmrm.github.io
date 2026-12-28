@@ -8,24 +8,18 @@ series: "devbox"
 order: 1
 ---
 
-Development environment inconsistencies are one of the most common sources of friction on a software team — and also one of the most avoidable. **devbox** is a command-line tool that tackles this directly: it gives every project a fully isolated, version-pinned toolbox that we can reproduce in a few minutes, on a laptop or in CI.
+Different projects often need different tools and versions. Keeping those versions consistent across our laptops and CI can be harder than it sounds. **devbox** lets us define the tools a project needs and use them in a project-specific shell. In this post, we'll set up a small example and look at the main parts of its configuration.
 
-This is **part 1 of a 4-part series** on devbox. In this post, we cover:
-
-- The problem devbox solves
-- Installing devbox and creating our first project
-- The core concepts we use every day
-
-> **The series**
+> **Devbox series**
 > 1. **Getting Started with devbox — Core Concepts** ← we are here
 > 2. [devbox Under the Hood — How Nix Works](./07_devbox-under-the-hood-nix.md)
 > 3. [devbox in Practice — Python, CI/CD, and Docker](./08_devbox-in-practice.md)
 > 4. [devbox on a Corporate Network](./09-devbox-on-a-corporate-network.md)
 
 
-# The Problem devbox Solves
+# The Problem
 
-Imagine we join a new team. The README says:
+For example, a project's README might ask us to:
 
 ```
 Install Python 3.13, then run:
@@ -33,7 +27,7 @@ Install Python 3.13, then run:
   pytest
 ```
 
-Sounds straightforward. Here's what actually happens:
+On a machine with Python 3.11, those instructions fail:
 
 ```bash
 python --version
@@ -51,23 +45,22 @@ brew install python@3.13
 
 And it's not just Python. A project might also need a specific version of `ruff`, a local PostgreSQL, Node.js for some tooling — and exact versions of all of it. One colleague has a slightly different setup. CI has another. The code runs fine locally, fails on a different machine, and tracking down why takes longer than it should.
 
-**devbox solves this by giving every project its own isolated, versioned toolbox.** We just `cd` into a project, type `devbox shell`, and every tool is exactly the right version — without touching anything else on the system.
+**devbox gives each project its own set of tools.** We `cd` into the project and run `devbox shell` to make those tools available without changing the system-wide versions.
 
 
-# What is devbox?
+# devbox
 
 devbox is a command-line tool created by [Jetify](https://www.jetify.com/). We define a project's development tools in a single file (`devbox.json`), and devbox spins up an isolated shell containing exactly those tools.
 
-Think of it as `package.json` for our developer tools — not for our app's libraries, but for the actual executables: `python`, `postgres`, `node`, `ruff`, `kubectl`, and so on.
+It is similar to `package.json`, but it describes command-line tools rather than the libraries our application imports. We might list executables such as `python`, `postgres`, `node`, `ruff`, or `kubectl`.
 
 Key properties:
-- **Isolated** — Tools exist only inside the project's shell. The host system is untouched.
-- **Reproducible** — We pin exact versions. Every developer and every CI server gets byte-for-byte identical tools.
-- **Declarative** — We describe what the project needs in `devbox.json`. devbox figures out how to deliver it.
-- **Powered by Nix** — The most reliable package manager around (we dig into this in [part 2](./07_devbox-under-the-hood-nix.md)).
+- **Project-specific** — Tools are added to the shell for this project instead of replacing the versions on our system.
+- **Pinned** — We can record package versions in `devbox.json` and their resolved inputs in `devbox.lock`.
+- **Declarative** — The project describes the tools it needs; devbox and Nix provide them when we enter the shell. We look at Nix in [part 2](./07_devbox-under-the-hood-nix.md).
 
 
-# Installation and First Run
+# Install devbox
 
 We install devbox once, globally:
 
@@ -106,18 +99,18 @@ exit
 which python   # back to our system Python, completely untouched
 ```
 
-`devbox init` creates a minimal `devbox.json`. `devbox add` updates it and generates `devbox.lock` with the exact Nix store hash — so every machine that clones the project gets byte-for-byte the same binary. The prompt changes to `(devbox) $` inside the shell as a visual cue.
+`devbox init` creates a minimal `devbox.json`. `devbox add` updates it and generates `devbox.lock`, which records the resolved package inputs. When another developer uses the project, devbox can use that lock file to install the same package builds where they are available for their platform. Inside the shell, the prompt changes to `(devbox) $`.
 
 
-# Core Concepts
+# Main Concepts
 
-## devbox.json — The Configuration File
+## devbox.json
 
 `devbox.json` is the single source of truth for a project's development environment. It's the equivalent of `package.json` in a Node.js project — except instead of declaring library dependencies, it declares the **tools** we need to build, run, and test our code.
 
 It lives at the root of the project and is committed to git. Every developer on the team, and every CI server, reads this same file and gets an identical environment.
 
-A fully configured `devbox.json` has four sections:
+The `devbox.json` file can have four sections:
 
 ```json
 {
@@ -139,10 +132,10 @@ Each section has a clear job:
 | `init_hook` | Runs setup commands automatically on every shell entry | `uv sync`, `source .venv/bin/activate` |
 | `scripts` | Defines named shortcuts for common commands | `"test": "pytest -v"` |
 
-No more `brew install`, `pyenv install`, or `apt install` for a project. Everything a new developer needs is in this one file — clone the repo, run `devbox shell`, done.
+The project file gives new contributors one place to see which tools are needed. They can clone the repository and run `devbox shell` rather than figuring out the setup from a separate list of instructions.
 
 
-## Isolated Tools
+## Project Tools
 
 Say our system has Python 3.11 and the project needs 3.13. Installing it globally risks breaking another project that depends on 3.11. We reach for `pyenv`, or `conda`, or edit `PATH` by hand — and before long an afternoon is gone to tooling.
 
@@ -171,9 +164,9 @@ Under the hood, `devbox shell` modifies the `PATH` and sets environment variable
 Ten projects, ten different Python versions — they never interfere with each other.
 
 
-## Pinned Versions (Reproducibility)
+## Pin Versions
 
-Here's a scenario we've all lived through. Running `pip install ruff` today returns `0.9.2`. A teammate runs the same command a month later and gets `0.9.4`. Now lint rules disagree, CI rejects code that passes locally, and nobody is sure which version is right.
+If we install the latest version of a tool without pinning it, two developers may get different versions. For example, one person might install `ruff` 0.9.2 today while a teammate gets 0.9.4 a month later. Differences between those versions can make local checks disagree with CI.
 
 The fix is to stop relying on "latest" and pin everything. In `devbox.json`:
 
@@ -187,7 +180,7 @@ The fix is to stop relying on "latest" and pin everything. In `devbox.json`:
 }
 ```
 
-Now everyone — every laptop, every CI agent — gets exactly `ruff 0.9.2`. We can verify it live:
+With `ruff@0.9.2` in the configuration, devbox resolves that version for the project. We can check which version is active:
 
 ```bash
 # Change the ruff version in devbox.json:  "ruff@0.9.2"  →  "ruff@0.9.1"
@@ -203,12 +196,12 @@ devbox run -- ruff --version
 # ruff 0.9.2
 ```
 
-Beyond the version number, `devbox.lock` (auto-generated and committed to git) stores the **exact Nix store hash** of every package. That's more precise than a version string — it pins the specific compiled binary, not just the label. We explain why in [part 2](./07_devbox-under-the-hood-nix.md#why-hash-the-speed-and-exactness-problem).
+Beyond the version number, `devbox.lock` records the resolved package inputs. We look at how Nix uses hashes in [part 2](./07_devbox-under-the-hood-nix.md#how-nix-uses-hashes).
 
 
-## env Variables
+## Environment Variables
 
-The `env` section of `devbox.json` declares environment variables that are set automatically the moment the shell starts — no `.env` files to copy, no exports to remember, no wondering why `DATABASE_URL` is empty.
+The `env` section of `devbox.json` sets environment variables when the shell starts. This is useful for values such as a local database URL that commands in the project need to read.
 
 ```json
 {
@@ -251,9 +244,9 @@ echo $LOG_LEVEL
 The reference is safe to commit — the actual value lives in `~/.zshrc` or a git-ignored `.env` file and never touches the repo.
 
 
-## init_hook (Automatic Setup)
+## Setup on Startup
 
-`init_hook` is the project's boot script. It's a list of commands that run **automatically on every `devbox shell` entry** — so by the time the prompt appears, the venv is activated, dependencies are synced, and the database is ready. Nothing to remember, nothing to forget.
+`init_hook` is a list of commands that devbox runs **when we enter the shell**. We can use it for setup that should happen each time, such as syncing dependencies or activating a virtual environment.
 
 ```json
 {
@@ -275,7 +268,7 @@ What each line does:
 | `source .venv/bin/activate` | Activates the virtual environment automatically |
 | `[ -d "$PGDATA" ] \|\| initdb ...` | Initialises the PostgreSQL data directory on first run only (the `[ -d ]` check skips it on subsequent runs) |
 
-After this runs, our shell is fully ready:
+After the hook runs, we can check which executables are active:
 
 ```bash
 devbox shell
@@ -287,14 +280,14 @@ which ruff
 # /nix/store/.../bin/ruff  ← exact pinned version from Nix store
 ```
 
-We never have to remember to activate anything manually.
+The virtual environment is ready when the shell opens, so we don't need to activate it separately.
 
 
-## devbox run Scripts (CI Parity)
+## Run Scripts in CI
 
-"It passes locally but fails in CI" is one of the most demoralising phrases in software. It usually traces back to a subtle difference in how tests are invoked — a flag here, a different working directory there — because the local and CI commands were defined in two separate places and quietly drifted apart.
+Local and CI checks can drift when their commands are maintained in different places. `devbox run` lets us define a command once in `devbox.json` and use it in both environments.
 
-`devbox run` fixes this by making the command the same everywhere. We define it once in `devbox.json`:
+For example:
 
 ```json
 {
@@ -333,17 +326,12 @@ The CI pipeline step is identical to what we type locally:
   command: devbox run test
 ```
 
-**Why this matters:**
-- `devbox.json` is the single source of truth — no separate CI environment spec.
-- Upgrading a tool (e.g. `ruff@0.9.3`) is a one-line change. CI and every developer pick it up on the next `devbox install`.
-- No more "please update your ruff" messages on Slack.
-
-We wire this into a full CI pipeline in [part 3](./08_devbox-in-practice.md#cicd-integration).
+Keeping the commands in `devbox.json` means a tool version or test command can be changed in one place. See the [CI example in part 3](./08_devbox-in-practice.md#using-devbox-in-ci).
 
 
-## devbox services (Local Services Without Docker)
+## Local Services
 
-`devbox services` runs backing services — PostgreSQL, Redis, Elasticsearch — as native processes, without Docker Desktop. Under the hood it uses the Nix-installed binaries managed by [process-compose](https://github.com/F1bonacc1/process-compose), a lightweight process manager. If Docker Desktop's memory footprint has ever spun up our laptop fans during a standup, this is worth knowing about.
+`devbox services` can run local services such as PostgreSQL, Redis, or Elasticsearch as native processes instead of in containers. It uses Nix-installed binaries and [process-compose](https://github.com/F1bonacc1/process-compose) to manage them. This can be useful when we want a local service without running Docker Desktop.
 
 ```bash
 # Enter devbox shell first
@@ -386,10 +374,10 @@ processes:
       command: "pg_ctl stop -D $PGDATA"
 ```
 
-Wondering when to use this instead of Docker Compose? We compare them in [part 3](./08_devbox-in-practice.md#devbox-services-vs-docker-compose).
+We compare this approach with Docker Compose in [part 3](./08_devbox-in-practice.md#devbox-services-and-docker-compose).
 
 
-# Quick Reference
+# Common Commands
 
 ```bash
 # Shell
@@ -416,8 +404,6 @@ devbox services restart postgresql  # restart a specific service
 ```
 
 
-# What's Next
+# Next: Nix
 
-We now have a working devbox project with pinned tools, environment variables, automatic setup, shared scripts, and a local database.
-
-But why is `devbox shell` instant after the first run? And how can devbox promise *byte-for-byte* identical tools? In **[part 2 — devbox Under the Hood](./07_devbox-under-the-hood-nix.md)**, we look at Nix, content hashes, and the binary cache.
+We have a project shell with pinned tools, environment variables, setup commands, and scripts. [Part 2](./07_devbox-under-the-hood-nix.md) looks at how Nix stores and retrieves those tools.

@@ -8,28 +8,20 @@ series: "devbox"
 order: 2
 ---
 
-In [part 1](./06_getting-started-with-devbox.md), we used devbox to get isolated, pinned tools for a project. devbox is a user-friendly wrapper around **Nix** — a powerful but notoriously steep package manager. We don't need to understand Nix for day-to-day devbox usage, but knowing what's going on underneath explains why `devbox shell` is instant after the first run and why the environment is so reliably consistent.
+In [part 1](./06_getting-started-with-devbox.md), we used devbox to set up a project shell. devbox relies on **Nix** to provide its packages. Following what happens when we run `devbox shell` helps explain the lock file, the Nix store, and why a package may be available immediately on one machine but need to be downloaded or built on another.
 
-This is **part 2 of a 4-part series** on devbox. In this post, we cover:
-
-- What reproducibility really means
-- Where Nix stores binaries, and why every path has a hash
-- Content-addressable storage (CAS)
-- How Nix finds packages — the cache hierarchy
-- What the generated `.devbox/` folder is
-
-> **The series**
+> **Devbox series**
 > 1. [Getting Started with devbox — Core Concepts](./06_getting-started-with-devbox.md)
 > 2. **devbox Under the Hood — How Nix Works** ← we are here
 > 3. [devbox in Practice — Python, CI/CD, and Docker](./08_devbox-in-practice.md)
 > 4. [devbox on a Corporate Network](./09-devbox-on-a-corporate-network.md)
 
 
-# Reproducibility
+# Reproducible Builds
 
-Reproducibility means **the same input always produces the same output — on any machine, at any time.**
+Reproducibility means that the same declared inputs produce the same build result. In practice, that depends on the package being available for the machine's platform and on using the same locked inputs.
 
-Without it, here's what happens across a team:
+If each machine installs packages independently, the versions may differ:
 
 ```bash
 # Developer A installs PostgreSQL on Monday
@@ -56,12 +48,11 @@ With Nix/devbox:
 # Nix resolves this to an exact hash:
 /nix/store/6l498xrh9z690js5zmd3p2ps0r00ri9p-postgresql-16.5
 
-# Developer A, Developer B, CI — all get:
-# the exact same binary. byte for byte. always.
+# The lock file records the resolved package inputs
 ```
 
 
-# Binaries and Where Nix Stores Them
+# Binaries in the Nix Store
 
 A binary is a compiled executable — the actual program our CPU runs.
 
@@ -84,10 +75,10 @@ Nix keeps every binary in the **Nix store** at `/nix/store/`. Each package gets 
     └── initdb      ← the database initialiser binary
 ```
 
-That long hex string is a **content hash** — a fingerprint of the entire build. Two machines with the same hash have byte-for-byte identical files.
+That long string is part of the store path Nix uses to identify this build. The path is derived from the build inputs, so changing an input produces a different path.
 
 
-# Why Hash? (The Speed and Exactness Problem)
+# How Nix Uses Hashes
 
 A hash is a fixed-length fingerprint of its input. Change a single byte, and the hash changes completely. This solves a real problem:
 
@@ -131,10 +122,10 @@ PostgreSQL 16.5 (different flags)   → a7f391bc2d1e8f4c09b2d7e3...
 PostgreSQL 16.4                     → 9m2kp5qr8t1nv6wy4s0uc3...
 ```
 
-This is exactly what `devbox.lock` records — the hash, not just the version label.
+The lock file records the resolved inputs, not only a human-readable version label.
 
 
-# Content Addressable Storage (CAS)
+# Content-Addressed Storage
 
 Nix is built on **Content Addressable Storage (CAS)**: the address *is* the content fingerprint.
 
@@ -155,7 +146,7 @@ Nix is built on **Content Addressable Storage (CAS)**: the address *is* the cont
 
 If the content changes, the address changes. The same address can never point to different content — accidentally overwriting a package is structurally impossible.
 
-This pattern should look familiar from other tools we use:
+Content-addressed storage is also used by other tools:
 
 | System | How it uses CAS |
 |---|---|
@@ -164,7 +155,7 @@ This pattern should look familiar from other tools we use:
 | **npm/uv lock files** | Pin exact tarball hashes |
 | **Nix** | Every build artifact, including all transitive dependencies |
 
-**Why Nix's CAS goes further than Docker's:**
+**How Nix's store differs from Docker images:**
 
 Docker hashes each layer independently. Nix hashes the **entire dependency graph recursively**:
 
@@ -178,9 +169,9 @@ postgresql-16.5 hash includes:
 Change anything deep in the tree and every hash above it changes too. Docker doesn't track this: two images can share the same tag while differing in their transitive dependencies.
 
 
-# How Nix Finds Packages — The Cache Hierarchy
+# Find Packages
 
-When we run `devbox install`, Nix looks for packages in this order:
+When we run `devbox install`, Nix checks for each package in this order:
 
 ```
 devbox install
@@ -194,7 +185,7 @@ devbox install
 
 **Step 1 — Local Cache (`/nix/store/`)**
 
-The Nix store is on our local disk. If the hash exists, Nix uses it immediately — **no network needed.** This is why `devbox shell` is instant after the first run.
+The Nix store is on our local disk. If the required path is already present, Nix can use it without downloading the package.
 
 ```bash
 # See what's in our local cache
@@ -217,9 +208,9 @@ If a package isn't in any cache, Nix compiles it from scratch. This is:
 - **Failure-prone** — requires network access during compilation, which TLS inspection can block on corporate networks
 
 
-# What is `.devbox/`?
+# The .devbox Folder
 
-Running `devbox install` or `devbox shell` generates a `.devbox/` directory. We never edit it manually — it's fully regenerated whenever `devbox.json` changes.
+Running `devbox install` or `devbox shell` generates a `.devbox/` directory. We should not edit these generated files directly because devbox can recreate them from the project configuration.
 
 ```
 .devbox/
@@ -239,12 +230,12 @@ We can peek at `.devbox/gen/flake/flake.nix` to see what devbox generates from o
 
 **Why is `.devbox/` in `.gitignore`?**
 
-The generated files contain absolute paths specific to each machine (`/Users/<username>/...`). Committing them breaks everyone else's setup. Only `devbox.json` and `devbox.lock` belong in git — that's enough to reproduce the environment anywhere.
+The generated files can contain paths specific to the machine (`/Users/<username>/...`), so we should not commit them. We share `devbox.json` and `devbox.lock`; devbox generates `.devbox/` locally.
 
 
-# Putting It All Together
+# How It Fits Together
 
-Here's the whole thing in one mental model:
+The files in the project and the Nix store have different roles:
 
 ```
 Our Machine
@@ -265,12 +256,12 @@ When we run `devbox shell`:
 2. Missing packages are downloaded to `/nix/store/`
 3. The `PATH` is updated to point at the right `/nix/store/` paths
 4. `init_hook` runs
-5. A fully configured environment is ready in seconds
+5. The shell starts with the configured environment
 
-When a colleague clones the repo and runs `devbox shell`, they go through the same steps and get **byte-for-byte identical tools** — provided those packages are available in a binary cache, which covers the vast majority of common packages. That's the devbox promise.
+When a colleague clones the repository and runs `devbox shell`, devbox uses the lock file to request the same package inputs. Nix can download a matching build from a binary cache or build it locally if no suitable cached build is available.
 
 
-# Quick Reference
+# Nix Commands
 
 ```bash
 ls /nix/store/ | grep postgresql      # find a package in local cache
@@ -280,6 +271,6 @@ nix-collect-garbage -d                # also delete old profile generations (can
 ```
 
 
-# What's Next
+# Next: Using devbox
 
-Now we know why devbox is fast and reproducible. In **[part 3 — devbox in Practice](./08_devbox-in-practice.md)**, we put it to work: a modern Python stack with uv, a hands-on project, CI/CD, and how devbox fits alongside Docker.
+In [part 3](./08_devbox-in-practice.md), we use devbox with a Python project and look at where it fits alongside uv, CI, and Docker.
