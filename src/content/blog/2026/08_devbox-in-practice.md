@@ -1,5 +1,5 @@
 ---
-title: "devbox in Practice — Python, CI/CD, and Docker"
+title: "Using devbox with Python"
 description: "Using devbox on a real project: the modern Python stack with uv and pyproject.toml, a hands-on exercise, CI/CD integration, and how devbox fits alongside Docker."
 date: "2026-12-28"
 tags: ["devbox", "Python", "uv", "CI/CD", "Docker"]
@@ -11,9 +11,9 @@ order: 3
 In [part 1](./06_getting-started-with-devbox.md), we set up devbox, and in [part 2](./07_devbox-under-the-hood-nix.md) we looked at how Nix provides its packages. Here we'll use a small Python project to see how devbox fits with `uv`, `pyproject.toml`, CI, and Docker.
 
 > **Devbox series**
-> 1. [Getting Started with devbox — Core Concepts](./06_getting-started-with-devbox.md)
-> 2. [devbox Under the Hood — How Nix Works](./07_devbox-under-the-hood-nix.md)
-> 3. **devbox in Practice — Python, CI/CD, and Docker** ← we are here
+> 1. [Getting Started with devbox](./06_getting-started-with-devbox.md)
+> 2. [How Nix Works with devbox](./07_devbox-under-the-hood-nix.md)
+> 3. **Using devbox with Python** ← we are here
 > 4. [devbox on a Corporate Network](./09-devbox-on-a-corporate-network.md)
 
 

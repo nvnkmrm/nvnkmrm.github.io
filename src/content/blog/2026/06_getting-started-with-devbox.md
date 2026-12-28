@@ -1,5 +1,5 @@
 ---
-title: "Getting Started with devbox — Core Concepts"
+title: "Getting Started with devbox"
 description: "Why devbox exists, how to install it, and the core building blocks: isolated shells, pinned versions, env variables, init hooks, run scripts, and local services."
 date: "2026-12-28"
 tags: ["devbox", "Nix", "Developer Tools"]
@@ -11,9 +11,9 @@ order: 1
 Different projects often need different tools and versions. Keeping those versions consistent across our laptops and CI can be harder than it sounds. **devbox** lets us define the tools a project needs and use them in a project-specific shell. In this post, we'll set up a small example and look at the main parts of its configuration.
 
 > **Devbox series**
-> 1. **Getting Started with devbox — Core Concepts** ← we are here
-> 2. [devbox Under the Hood — How Nix Works](./07_devbox-under-the-hood-nix.md)
-> 3. [devbox in Practice — Python, CI/CD, and Docker](./08_devbox-in-practice.md)
+> 1. **Getting Started with devbox** ← we are here
+> 2. [How Nix Works with devbox](./07_devbox-under-the-hood-nix.md)
+> 3. [Using devbox with Python](./08_devbox-in-practice.md)
 > 4. [devbox on a Corporate Network](./09-devbox-on-a-corporate-network.md)
 
 

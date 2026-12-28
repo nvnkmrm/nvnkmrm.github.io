@@ -11,9 +11,9 @@ order: 4
 On a personal network, `devbox install` can download packages from `cache.nixos.org`, while `uv` uses `pypi.org`. A corporate network may restrict direct access to those services. In that case, we configure Nix and uv to use the company's internal package services, often through an **artifact manager**.
 
 > **Devbox series**
-> 1. [Getting Started with devbox — Core Concepts](./06_getting-started-with-devbox.md)
-> 2. [devbox Under the Hood — How Nix Works](./07_devbox-under-the-hood-nix.md)
-> 3. [devbox in Practice — Python, CI/CD, and Docker](./08_devbox-in-practice.md)
+> 1. [Getting Started with devbox](./06_getting-started-with-devbox.md)
+> 2. [How Nix Works with devbox](./07_devbox-under-the-hood-nix.md)
+> 3. [Using devbox with Python](./08_devbox-in-practice.md)
 > 4. **devbox on a Corporate Network** ← we are here
 
 
@@ -212,9 +212,9 @@ Everything flows through the company's artifact manager. No direct internet acce
 
 The earlier posts cover the other parts of this setup:
 
-1. **[Core concepts](./06_getting-started-with-devbox.md)** — isolated shells, pinned versions, env, init hooks, scripts, and services
-2. **[Under the hood](./07_devbox-under-the-hood-nix.md)** — Nix, content hashes, and the binary cache
-3. **[In practice](./08_devbox-in-practice.md)** — the modern Python stack, CI/CD, and Docker
+1. **[Getting Started with devbox](./06_getting-started-with-devbox.md)** — isolated shells, pinned versions, environment variables, setup hooks, scripts, and services
+2. **[How Nix Works with devbox](./07_devbox-under-the-hood-nix.md)** — Nix, content hashes, and the binary cache
+3. **[Using devbox with Python](./08_devbox-in-practice.md)** — Python tools, CI/CD, and Docker
 4. **Corporate networks** — artifact managers, binary caches, and PyPI proxies
 
 Together, these posts show how to describe a development environment with devbox, use it in a Python project, and configure package sources for a corporate network.

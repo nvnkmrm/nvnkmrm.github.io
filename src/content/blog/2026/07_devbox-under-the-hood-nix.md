@@ -1,5 +1,5 @@
 ---
-title: "devbox Under the Hood — How Nix Works"
+title: "How Nix Works with devbox"
 description: "What happens when we run devbox shell: reproducibility, the Nix store, content hashes, content-addressable storage, and the binary cache."
 date: "2026-12-28"
 tags: ["devbox", "Nix", "Developer Tools"]
@@ -11,9 +11,9 @@ order: 2
 In [part 1](./06_getting-started-with-devbox.md), we used devbox to set up a project shell. devbox relies on **Nix** to provide its packages. Following what happens when we run `devbox shell` helps explain the lock file, the Nix store, and why a package may be available immediately on one machine but need to be downloaded or built on another.
 
 > **Devbox series**
-> 1. [Getting Started with devbox — Core Concepts](./06_getting-started-with-devbox.md)
-> 2. **devbox Under the Hood — How Nix Works** ← we are here
-> 3. [devbox in Practice — Python, CI/CD, and Docker](./08_devbox-in-practice.md)
+> 1. [Getting Started with devbox](./06_getting-started-with-devbox.md)
+> 2. **How Nix Works with devbox** ← we are here
+> 3. [Using devbox with Python](./08_devbox-in-practice.md)
 > 4. [devbox on a Corporate Network](./09-devbox-on-a-corporate-network.md)
 
 
