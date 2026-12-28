@@ -181,9 +181,33 @@ We can edit artifacts in three ways:
 
 # Projects
 
-In Claude's new projects (currently in beta), you can keep related work in one place. Claude acts as a coordinator: it breaks your requests into tasks, runs them in separate threads, which can work in parallel, and brings the results together. The project's instructions and memory help new threads build on earlier work. In short, a project contains a main conversation and its threads. Each thread is a full working session for one task, and it can use sub-agents to handle smaller side tasks. Sub-agents report back to their thread, and threads report back to the coordinator.
+**Working with Claude's projects**
 
-**Project → coordinator → threads → sub-agents (when needed)**
+In Claude's new projects, currently in beta, we can keep related work together in one place. Each project has a main conversation where we describe what we need done. Here, Claude acts as a coordinator.
+
+## Coordinator
+
+As coordinator, Claude decides how to handle each request. It may answer a quick question directly, start a new thread for a new task, or pass a follow-up to a thread already working in that area.
+
+## Thread
+
+A thread is a separate working session that carries out a task. Several threads can run in parallel, so different tasks can progress at the same time. Threads report back to the main conversation, and we can open any thread to see its full results or give it further directions.
+
+### Cloud Thread
+
+A cloud thread is one that runs on Anthropic's servers. It keeps working even if we close our laptop, and it is the default type in a project.
+
+### Local Thread
+
+A computer thread (or local thread) is one that runs on our own machine through Remote Control. We can use it when a task needs something only our computer has, such as a local database or a particular tool. It can work only while the computer is awake and connected.
+
+## Subagent
+
+A thread can also use sub-agents to handle side tasks. These are helpers that do a smaller piece of work and report back to the thread that created them.
+
+To help new threads build on earlier work, a project uses instructions and memory. Instructions are the standing rules we set for the project, while memory holds notes such as requirements and decisions. Threads running in the cloud start with both, whereas threads running on our computer start with the instructions but don't have the memory files loaded at the outset.
+
+**Project (coordinator) → threads → sub-agents (when needed)**
 
 
 
