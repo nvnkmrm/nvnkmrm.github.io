@@ -78,7 +78,7 @@ export default function HomePage() {
                   variant="contained"
                   sx={{
                     bgcolor: "white",
-                    color: "primary.main",
+                    color: colors.light.primary.main,
                     "&:hover": { bgcolor: "grey.100" },
                   }}
                 >
