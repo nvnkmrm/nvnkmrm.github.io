@@ -78,6 +78,17 @@ export default function BlogArticleBody({
           },
           "& ul, & ol": { mb: 1.5, pl: 3 },
           "& code": { fontSize: "0.9em" },
+          "& :not(pre) > code": {
+            px: 0.5,
+            py: 0.15,
+            border: "1px solid",
+            borderColor: "divider",
+            borderRadius: 0.75,
+            bgcolor: "action.hover",
+            color: "text.primary",
+            fontFamily: "var(--font-mono)",
+            fontSize: "0.875em",
+          },
           "& a": {
             color: "primary.main",
             textDecoration: "none",

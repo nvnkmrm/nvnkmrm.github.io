@@ -7,17 +7,26 @@ const markdownTableComponents: Pick<
 > = {
   table: ({ children }) => (
     <Box
-      component="table"
       sx={{
-        width: "100%",
         my: 2,
-        borderCollapse: "collapse",
-        borderSpacing: 0,
-        tableLayout: "fixed",
-        fontSize: { xs: "0.875rem", sm: "1rem" },
+        overflow: "hidden",
+        border: "1px solid",
+        borderColor: "divider",
+        borderRadius: 1.5,
       }}
     >
-      {children}
+      <Box
+        component="table"
+        sx={{
+          width: "100%",
+          borderCollapse: "collapse",
+          borderSpacing: 0,
+          tableLayout: "fixed",
+          fontSize: { xs: "0.875rem", sm: "1rem" },
+        }}
+      >
+        {children}
+      </Box>
     </Box>
   ),
   thead: ({ children }) => (
@@ -30,6 +39,7 @@ const markdownTableComponents: Pick<
     <Box
       component="tr"
       sx={{
+        "&:hover td": { bgcolor: "action.hover" },
         "&:not(:last-child)": {
           borderBottom: "1px solid",
           borderColor: "divider",
