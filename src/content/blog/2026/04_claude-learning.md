@@ -181,9 +181,7 @@ We can edit artifacts in three ways:
 
 # Projects
 
-**Working with Claude's projects**
-
-In Claude's new projects, currently in beta, we can keep related work together in one place. Each project has a main conversation where we describe what we need done. Here, Claude acts as a coordinator.
+In Claude's projects, we can keep related work together in one place. Each project has a main conversation where we describe what we need done. Here, Claude acts as a coordinator.
 
 ## Coordinator
 
