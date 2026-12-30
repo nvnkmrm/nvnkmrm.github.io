@@ -185,9 +185,9 @@ Some goals take months to reach and require multiple conversations. Each convers
 
 This is where **Claude Projects** come into the picture. It is a dedicated space where we can keep all related work in one place. We start the project with initial context, and Claude builds memory from the conversations as we go. As a result, every conversation in the project uses these initial instructions and memory, continuously building on top of them.
 
-Beyond that, Claude acts as a coordinator for all our requests. For a given request, the coordinator splits the work into multiple tasks and hands them over to new threads—or uses existing threads that already have the relevant context. These threads can **run in parallel**, each completing its work independently before reporting back to the main conversation, and we can view the individual thread conversations whenever needed.
+Beyond that, Claude acts as a **coordinator** for all our requests. For a given request, the coordinator splits the work into multiple tasks and hands them over to new **threads**—or uses existing threads that already have the relevant context. These threads can **run in parallel**, each completing its work independently before reporting back to the main conversation, and we can view the individual thread conversations whenever needed.
 
-If necessary, a thread can also spin up sub-agents to handle smaller pieces of work and report back to the thread that created them.
+If necessary, a thread can also spin up **sub-agents** to handle smaller pieces of work and report back to the thread that created them.
 
 **Project (coordinator) → threads → sub-agents (when needed)**
 
