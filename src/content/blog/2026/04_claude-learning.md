@@ -183,9 +183,9 @@ We can edit artifacts in three ways:
 
 Some goals take months to reach and require multiple conversations. Each conversation needs the initial background and context from previous discussions to build further.
 
-This is where **Claude Projects** come into the picture. It is a dedicated space where we can keep all related work in one place. We start the project with initial context, and Claude builds memory from the conversations as we go. As a result, every conversation in the project uses these initial instructions and memory, continuously building on top of them.
+This is where **Claude Projects** come into the picture. It is a dedicated space where we can keep all related work in one place. We start the project with initial context, and Claude builds memory from the conversations as we go. As a result, every conversation draws on the project's instructions, files, and structured memory topics, continuously building on our progress. This allows Claude to pick up right where we left off, giving us one place to come back to.
 
-Beyond that, Claude acts as a **coordinator** for all our requests. For a given request, the coordinator splits the work into multiple tasks and hands them over to new **threads**—or uses existing threads that already have the relevant context. These threads can **run in parallel**, each completing its work independently before reporting back to the main conversation, and we can view the individual thread conversations whenever needed.
+Beyond that, Claude acts as a **coordinator** for all our requests. For a quick question, the coordinator handles it directly in the main conversation. For larger requests, it splits the work into multiple tasks and hands them over to new threads—or uses existing threads that already have the relevant context. These threads can **run in parallel**, each completing its work independently before reporting back to the main conversation, and we can view the individual thread conversations whenever needed.
 
 If necessary, a thread can also spin up **sub-agents** to handle smaller pieces of work and report back to the thread that created them.
 
