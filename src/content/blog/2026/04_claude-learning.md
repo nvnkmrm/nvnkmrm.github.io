@@ -191,5 +191,61 @@ If necessary, a thread can also spin up **sub-agents** to handle smaller pieces 
 
 **Project (coordinator) → threads → sub-agents (when needed)**
 
+## Hands-on: adding context to a project
+
+Let's compare what Claude creates for the same prompt with and without project context.
+
+### Create the project
+
+Create a project called **Signup Form** and describe the goal: "I want to create a sign up. So users can sign up to my site."
+
+<img
+  src="/images/claude-learning/project-create.png"
+  alt="Creating the Signup Form project"
+  style="width: min(100%, 640px); margin: 24px auto;"
+/>
+
+### Round 1: start with an empty project
+
+Start a new chat in the project and send:
+
+```text
+Create a signup form component.
+```
+
+![Claude's first signup form response in a new project](/images/claude-learning/project-round-1.png)
+
+The first draft uses React and includes all three fields, but it is JSX rather than TypeScript. It assumes Tailwind, uses an eight-character password minimum, and only provides the `/api/signup` request as optional example code. The screenshot doesn't show whether errors appear below each field.
+
+### Round 2: add instructions and a rules file
+
+Add this to the project's **Instructions**:
+
+```text
+You are a frontend developer on our team. Follow the project files and keep explanations short.
+```
+
+Add a project file called `rules.md`:
+
+```markdown
+- React, TypeScript, Tailwind CSS
+- Fields: name, email, password
+- Submit to POST /api/signup
+- Password needs at least 10 characters
+- Show errors below each field
+```
+
+![Project instructions and rules.md added to Signup Form](/images/claude-learning/project-context.png)
+
+Start a **new chat** in the project and send the same prompt:
+
+```text
+Create a signup form component.
+```
+
+![Claude's signup form response with project context](/images/claude-learning/project-round-2.png)
+
+This version uses React and TypeScript, includes all three fields, submits JSON to `/api/signup`, enforces a 10-character password minimum, and reports errors below each field. Check the full code to confirm it uses Tailwind CSS.
+
 
 
