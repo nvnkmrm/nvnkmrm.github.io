@@ -1,77 +1,64 @@
 import type { BlogPost, BlogPostPreview } from "../types/blog";
-import { parseMarkdown } from "./markdown";
-import { createSlug } from "../utils/slug";
-import { calculateReadingTime } from "../utils/readingTime";
+import blogPostIndex from "virtual:blog-post-index";
 
-/**
- * Load all blog posts at build time using Vite's glob import
- * This creates a static index of all markdown files
- */
-const blogModules = import.meta.glob<string>("../content/blog/**/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
+const postContentModules = import.meta.glob<string>(
+  "../content/blog/**/*.md",
+  {
+    query: "?raw",
+    import: "default",
+  },
+);
+const postIndex = blogPostIndex;
+const postPreviews: BlogPostPreview[] = postIndex.map((post) => ({
+  title: post.title,
+  description: post.description,
+  date: post.date,
+  tags: post.tags,
+  author: post.author,
+  slug: post.slug,
+  readingTime: post.readingTime,
+}));
 
 /**
  * Get all blog posts as previews (without full content)
  * Posts are sorted by date (newest first)
  */
 export function getAllPosts(): BlogPostPreview[] {
-  const posts: BlogPostPreview[] = [];
-
-  for (const [path, content] of Object.entries(blogModules)) {
-    const filename = path.split("/").pop() || "";
-    const slug = createSlug(filename);
-    const { frontmatter, content: markdownContent } = parseMarkdown(content);
-
-    posts.push({
-      ...frontmatter,
-      slug,
-      readingTime: calculateReadingTime(markdownContent),
-    });
-  }
-
-  // Sort by date, newest first
-  return posts.sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-  );
+  return postPreviews;
 }
 
 /**
  * Get a single blog post by slug
  * Returns null if post not found
  */
-export function getPostBySlug(slug: string): BlogPost | null {
-  for (const [path, content] of Object.entries(blogModules)) {
-    const filename = path.split("/").pop() || "";
-    const postSlug = createSlug(filename);
+export async function getPostBySlug(
+  slug: string,
+): Promise<BlogPost | null> {
+  const post = postIndex.find((entry) => entry.slug === slug);
+  if (!post) return null;
 
-    if (postSlug === slug) {
-      const { frontmatter, content: markdownContent } = parseMarkdown(content);
-
-      return {
-        ...frontmatter,
-        slug: postSlug,
-        content: markdownContent,
-        readingTime: calculateReadingTime(markdownContent),
-      };
-    }
+  const loadContent = postContentModules[post.sourcePath];
+  if (!loadContent) {
+    throw new Error(`Markdown content module not found for "${slug}"`);
   }
 
-  return null;
+  const markdown = await loadContent();
+  const { content } = (await import("./markdown")).parseMarkdown(markdown);
+  return {
+    title: post.title,
+    description: post.description,
+    date: post.date,
+    tags: post.tags,
+    author: post.author,
+    slug: post.slug,
+    readingTime: post.readingTime,
+    content,
+  };
 }
 
 /**
  * Get all unique tags from all blog posts
  */
 export function getAllTags(): string[] {
-  const tagSet = new Set<string>();
-
-  for (const content of Object.values(blogModules)) {
-    const { frontmatter } = parseMarkdown(content);
-    frontmatter.tags.forEach((tag) => tagSet.add(tag));
-  }
-
-  return Array.from(tagSet).sort();
+  return Array.from(new Set(postPreviews.flatMap((post) => post.tags))).sort();
 }

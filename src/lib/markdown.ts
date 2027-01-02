@@ -1,5 +1,8 @@
+import { Buffer } from "buffer";
 import matter from "gray-matter";
 import type { BlogFrontmatter } from "../types/blog";
+
+window.Buffer = Buffer;
 
 /**
  * Parse markdown content with frontmatter

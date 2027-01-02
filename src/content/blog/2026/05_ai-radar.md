@@ -3,6 +3,7 @@ title: "AI Engineering Radar"
 description: "A personal radar for understanding, exploring, and tracking the engineering concepts behind AI-powered systems."
 date: "2026-12-26"
 tags: ["AI", "AI Engineering", "LLM", "RAG", "AI Agents", "Learning"]
+author: "Naveen Kumar"
 ---
 
 # AI Engineering Radar

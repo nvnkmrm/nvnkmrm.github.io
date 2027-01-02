@@ -1,11 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "../layouts/RootLayout";
-import BlogLayout from "../layouts/BlogLayout";
 import HomePage from "../pages/HomePage";
-import BlogListPage from "../pages/BlogListPage";
-import BlogPostPage from "../pages/BlogPostPage";
-import AboutPage from "../pages/AboutPage";
-import NotFoundPage from "../pages/NotFoundPage";
 
 /**
  * Application router configuration
@@ -16,6 +11,7 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: <RootLayout />,
+    hydrateFallbackElement: <RootLayout />,
     children: [
       {
         index: true,
@@ -23,25 +19,44 @@ export const router = createBrowserRouter([
       },
       {
         path: "blog",
-        element: <BlogLayout />,
+        lazy: () =>
+          import("../layouts/BlogLayout").then(({ default: Component }) => ({
+            Component,
+          })),
         children: [
           {
             index: true,
-            element: <BlogListPage />,
+            lazy: () =>
+              import("../pages/BlogListPage").then(
+                ({ default: Component }) => ({ Component }),
+              ),
           },
           {
             path: ":slug",
-            element: <BlogPostPage />,
+            lazy: async () => {
+              const [{ default: Component }, { loadBlogPost }] =
+                await Promise.all([
+                  import("../pages/BlogPostPage"),
+                  import("../pages/blogPostLoader"),
+                ]);
+              return { Component, loader: loadBlogPost };
+            },
           },
         ],
       },
       {
         path: "about",
-        element: <AboutPage />,
+        lazy: () =>
+          import("../pages/AboutPage").then(({ default: Component }) => ({
+            Component,
+          })),
       },
       {
         path: "*",
-        element: <NotFoundPage />,
+        lazy: () =>
+          import("../pages/NotFoundPage").then(({ default: Component }) => ({
+            Component,
+          })),
       },
     ],
   },

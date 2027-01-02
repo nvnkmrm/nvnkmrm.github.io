@@ -78,6 +78,17 @@ const BlogPostMarkdown = memo(function BlogPostMarkdown({
         h4: renderHeading("h4"),
         h5: renderHeading("h5"),
         h6: renderHeading("h6"),
+        img: ({ src, alt, title, width, height }) => (
+          <img
+            src={src}
+            alt={alt ?? ""}
+            title={title}
+            width={width}
+            height={height}
+            loading="lazy"
+            decoding="async"
+          />
+        ),
         a: ({ href, children, ...props }) => (
           <a {...props} href={resolveBlogPostLink(href)}>
             {children}
