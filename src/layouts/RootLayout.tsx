@@ -1,8 +1,9 @@
 import { useLayoutEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { useLocation, useNavigation, useOutlet } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import RouteLoadingSkeleton from "../components/RouteLoadingSkeleton";
 
 /**
  * Root layout wrapper for all pages using MUI
@@ -10,6 +11,10 @@ import Footer from "../components/Footer";
  */
 export default function RootLayout() {
   const { pathname } = useLocation();
+  const navigation = useNavigation();
+  const outlet = useOutlet();
+  const isNavigating = navigation.state !== "idle" || outlet === null;
+  const destination = navigation.location?.pathname ?? pathname;
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -19,7 +24,11 @@ export default function RootLayout() {
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <Header />
       <Box component="main" sx={{ flexGrow: 1 }}>
-        <Outlet />
+        {isNavigating ? (
+          <RouteLoadingSkeleton pathname={destination} />
+        ) : (
+          outlet
+        )}
       </Box>
       <Footer />
     </Box>
