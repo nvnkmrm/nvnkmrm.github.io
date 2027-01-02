@@ -11,7 +11,7 @@ import { getBlogPostPreviewFromState } from "../utils/blogNavigation";
  * Includes header, main content area, and footer
  */
 export default function RootLayout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const navigation = useNavigation();
   const outlet = useOutlet();
   const isNavigating = navigation.state !== "idle" || outlet === null;
@@ -21,8 +21,20 @@ export default function RootLayout() {
   );
 
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (isNavigating) return;
+
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      const heading = document.getElementById(decodeURIComponent(hash.slice(1)));
+      heading?.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [hash, isNavigating, pathname]);
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
