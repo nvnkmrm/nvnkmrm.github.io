@@ -9,15 +9,13 @@ const postContentModules = import.meta.glob<string>(
   },
 );
 const postIndex = blogPostIndex;
-const postPreviews: BlogPostPreview[] = postIndex.map((post) => ({
-  title: post.title,
-  description: post.description,
-  date: post.date,
-  tags: post.tags,
-  author: post.author,
-  slug: post.slug,
-  readingTime: post.readingTime,
-}));
+
+function toBlogPostPreview(post: (typeof postIndex)[number]): BlogPostPreview {
+  const { title, description, date, tags, author, slug, readingTime } = post;
+  return { title, description, date, tags, author, slug, readingTime };
+}
+
+const postPreviews = postIndex.map(toBlogPostPreview);
 
 /**
  * Get all blog posts as previews (without full content)
@@ -44,16 +42,7 @@ export async function getPostBySlug(
 
   const markdown = await loadContent();
   const { content } = (await import("./markdown")).parseMarkdown(markdown);
-  return {
-    title: post.title,
-    description: post.description,
-    date: post.date,
-    tags: post.tags,
-    author: post.author,
-    slug: post.slug,
-    readingTime: post.readingTime,
-    content,
-  };
+  return { ...toBlogPostPreview(post), content };
 }
 
 /**

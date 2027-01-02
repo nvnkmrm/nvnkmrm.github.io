@@ -11,12 +11,23 @@ import { formatDate } from "../utils/formatDate";
 
 interface Props {
   post: BlogPostPreview;
+  titleComponent?: "h2" | "h3";
+  visibleTagCount?: number;
 }
 
 /**
  * Blog post card component for list views using MUI
  */
-export default function PostCard({ post }: Props) {
+export default function PostCard({
+  post,
+  titleComponent = "h2",
+  visibleTagCount,
+}: Props) {
+  const visibleTags =
+    visibleTagCount === undefined
+      ? post.tags
+      : post.tags.slice(0, visibleTagCount);
+
   return (
     <Card
       component={RouterLink}
@@ -42,7 +53,7 @@ export default function PostCard({ post }: Props) {
       <CardContent sx={{ flexGrow: 1, p: 2, "&:last-child": { pb: 2 } }}>
         <Typography
           variant="h4"
-          component="h2"
+          component={titleComponent}
           className="post-card-title"
           sx={{ mb: 1, fontWeight: 600 }}
         >
@@ -80,7 +91,7 @@ export default function PostCard({ post }: Props) {
           useFlexGap
           sx={{ mb: 1.5 }}
         >
-          {post.tags.map((tag) => (
+          {visibleTags.map((tag) => (
             <Chip key={tag} label={tag} size="small" />
           ))}
         </Stack>
