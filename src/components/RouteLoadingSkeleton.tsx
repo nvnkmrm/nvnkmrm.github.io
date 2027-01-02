@@ -2,30 +2,8 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Paper from "@mui/material/Paper";
 import Skeleton from "@mui/material/Skeleton";
-
-function ArticleSkeleton() {
-  return (
-    <Container maxWidth="lg" sx={{ py: { xs: 3, md: 4 }, px: { xs: 1, sm: 2 } }}>
-      <Box sx={{ maxWidth: 900, mx: "auto" }}>
-        <Paper elevation={0} sx={{ p: { xs: 1.5, sm: 3 }, borderRadius: 2 }}>
-          <Skeleton variant="text" width="65%" height={52} />
-          <Skeleton variant="text" width="45%" />
-          <Skeleton variant="text" width="90%" sx={{ mt: 2 }} />
-          <Skeleton variant="text" width="100%" />
-          <Skeleton variant="text" width="82%" />
-          <Skeleton
-            variant="rounded"
-            height={240}
-            sx={{ my: 3, borderRadius: 1 }}
-          />
-          <Skeleton variant="text" width="100%" />
-          <Skeleton variant="text" width="92%" />
-          <Skeleton variant="text" width="72%" />
-        </Paper>
-      </Box>
-    </Container>
-  );
-}
+import BlogPostRouteSkeleton from "./BlogPostRouteSkeleton";
+import type { BlogPostPreview } from "../types/blog";
 
 function BlogListSkeleton() {
   return (
@@ -67,15 +45,17 @@ function PageSkeleton() {
 
 export default function RouteLoadingSkeleton({
   pathname,
+  postPreview,
 }: {
   pathname: string;
+  postPreview?: BlogPostPreview;
 }) {
   const isArticle = pathname.startsWith("/blog/") && pathname !== "/blog/";
 
   return (
     <Box role="status" aria-label="Loading page content" aria-live="polite">
       {isArticle ? (
-        <ArticleSkeleton />
+        <BlogPostRouteSkeleton postPreview={postPreview} />
       ) : pathname === "/blog" ? (
         <BlogListSkeleton />
       ) : (

@@ -207,6 +207,7 @@ export default function HomePage() {
               component={RouterLink}
               key={post.slug}
               to={`/blog/${post.slug}`}
+              state={{ postPreview: post }}
               aria-label={post.title}
               sx={{
                 height: "100%",

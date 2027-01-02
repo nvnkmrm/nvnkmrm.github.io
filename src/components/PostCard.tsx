@@ -21,6 +21,7 @@ export default function PostCard({ post }: Props) {
     <Card
       component={RouterLink}
       to={`/blog/${post.slug}`}
+      state={{ postPreview: post }}
       aria-label={post.title}
       sx={{
         height: "100%",

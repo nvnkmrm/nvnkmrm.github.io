@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import RouteLoadingSkeleton from "../components/RouteLoadingSkeleton";
+import { getBlogPostPreviewFromState } from "../utils/blogNavigation";
 
 /**
  * Root layout wrapper for all pages using MUI
@@ -15,6 +16,9 @@ export default function RootLayout() {
   const outlet = useOutlet();
   const isNavigating = navigation.state !== "idle" || outlet === null;
   const destination = navigation.location?.pathname ?? pathname;
+  const postPreview = getBlogPostPreviewFromState(
+    navigation.location?.state,
+  );
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -25,7 +29,10 @@ export default function RootLayout() {
       <Header />
       <Box component="main" sx={{ flexGrow: 1 }}>
         {isNavigating ? (
-          <RouteLoadingSkeleton pathname={destination} />
+          <RouteLoadingSkeleton
+            pathname={destination}
+            postPreview={postPreview}
+          />
         ) : (
           outlet
         )}
