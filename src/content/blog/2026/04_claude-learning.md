@@ -247,5 +247,10 @@ Create a signup form component.
 
 This version uses React and TypeScript, includes all three fields, submits JSON to `/api/signup`, enforces a 10-character password minimum, and reports errors below each field. Check the full code to confirm it uses Tailwind CSS.
 
+***
 
+# Skills
 
+We can teach claude how do a task, same we show somebody. It is our way of working, it is saved, so that Claude can use it. Skill is method we have saved for Claude to follow.
+
+Our way of working, consistent results, no re-explaining.
