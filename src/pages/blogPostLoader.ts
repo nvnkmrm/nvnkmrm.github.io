@@ -5,12 +5,10 @@ import { stripLeadingNumber } from "../utils/slug";
 export async function loadBlogPost({ params }: LoaderFunctionArgs) {
   if (!params.slug) return null;
 
-  const post = await getPostBySlug(params.slug);
-  if (post) return post;
-
   const canonicalSlug = stripLeadingNumber(params.slug);
-  if (canonicalSlug === params.slug) return null;
+  if (canonicalSlug !== params.slug) {
+    return redirect(`/blog/${canonicalSlug}`);
+  }
 
-  const canonicalPost = await getPostBySlug(canonicalSlug);
-  return canonicalPost ? redirect(`/blog/${canonicalSlug}`) : null;
+  return getPostBySlug(params.slug);
 }
