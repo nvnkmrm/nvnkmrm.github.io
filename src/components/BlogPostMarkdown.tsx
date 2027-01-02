@@ -6,6 +6,7 @@ import rehypeRaw from "rehype-raw";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import CodeBlock from "./CodeBlock";
+import MarkdownImage from "./MarkdownImage";
 import markdownTableComponents from "./MarkdownTable";
 import type { MarkdownHeading } from "../utils/markdownHeadings";
 import { resolveBlogPostLink } from "../utils/blogLinks";
@@ -79,14 +80,12 @@ const BlogPostMarkdown = memo(function BlogPostMarkdown({
         h5: renderHeading("h5"),
         h6: renderHeading("h6"),
         img: ({ src, alt, title, width, height }) => (
-          <img
+          <MarkdownImage
             src={src}
-            alt={alt ?? ""}
+            alt={alt}
             title={title}
             width={width}
             height={height}
-            loading="lazy"
-            decoding="async"
           />
         ),
         a: ({ href, children, ...props }) => (

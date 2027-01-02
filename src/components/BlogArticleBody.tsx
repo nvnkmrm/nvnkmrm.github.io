@@ -68,14 +68,6 @@ export default function BlogArticleBody({
         sx={{
           minWidth: 0,
           "& p": { mb: 1.5, lineHeight: 1.65 },
-          "& img": {
-            display: "block",
-            width: "100%",
-            maxWidth: "100%",
-            height: "auto",
-            borderRadius: 1,
-            my: 3,
-          },
           "& ul, & ol": { mb: 1.5, pl: 3 },
           "& code": { fontSize: "0.9em" },
           "& :not(pre) > code": {

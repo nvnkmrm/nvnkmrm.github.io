@@ -1,7 +1,5 @@
-import { useState } from "react";
 import Avatar from "@mui/material/Avatar";
-import Box from "@mui/material/Box";
-import Skeleton from "@mui/material/Skeleton";
+import ImageWithSkeleton from "./ImageWithSkeleton";
 
 interface Props {
   src: string;
@@ -10,12 +8,13 @@ interface Props {
 }
 
 export default function ProfilePhoto({ src, alt, size = 116 }: Props) {
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
-
   return (
-    <Box
-      sx={{
+    <ImageWithSkeleton
+      src={src}
+      alt={alt}
+      loading="eager"
+      skeletonVariant="circular"
+      containerSx={{
         position: "relative",
         width: size,
         height: size,
@@ -25,16 +24,11 @@ export default function ProfilePhoto({ src, alt, size = 116 }: Props) {
         borderRadius: "50%",
         boxShadow: "0 4px 16px rgba(0,0,0,0.18)",
       }}
-    >
-      {!loaded && !failed && (
-        <Skeleton
-          variant="circular"
-          width="100%"
-          height="100%"
-          animation="wave"
-        />
-      )}
-      {failed ? (
+      imageStyle={{
+        objectFit: "cover",
+        objectPosition: "center 38%",
+      }}
+      fallback={
         <Avatar
           aria-label={alt}
           sx={{
@@ -48,27 +42,7 @@ export default function ProfilePhoto({ src, alt, size = 116 }: Props) {
         >
           NK
         </Avatar>
-      ) : (
-        <Box
-          component="img"
-          src={src}
-          alt={alt}
-          loading="eager"
-          decoding="async"
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
-          sx={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "center 38%",
-            opacity: loaded ? 1 : 0,
-            transition: "opacity 180ms ease",
-          }}
-        />
-      )}
-    </Box>
+      }
+    />
   );
 }
